@@ -1,0 +1,20 @@
+services:
+  brickmart-db:
+    image: postgres:16-alpine
+    container_name: brickmart-db
+    environment:
+      POSTGRES_DB: brickmart
+      POSTGRES_USER: brickmart
+      POSTGRES_PASSWORD: brickmart
+    ports:
+      - "5433:5432"
+    volumes:
+      - brickmart-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U brickmart -d brickmart"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  brickmart-data:
