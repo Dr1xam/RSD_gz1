@@ -8,10 +8,12 @@ import com.ua.Brickmart.web.dto.SupplierCardDto;
 import com.ua.Brickmart.web.dto.SupplierDetailDto;
 import com.ua.Brickmart.web.dto.SupplierRequest;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
+@Transactional(readOnly = true)
 public class SupplierServiceImpl implements SupplierService {
 
     private final SupplierRepository repository;
@@ -38,6 +40,7 @@ public class SupplierServiceImpl implements SupplierService {
     }
 
     @Override
+    @Transactional
     public SupplierDetailDto create(SupplierRequest request) {
         Supplier supplier = mapper.toDomain(request);
         supplier.setId(null);
@@ -45,6 +48,7 @@ public class SupplierServiceImpl implements SupplierService {
     }
 
     @Override
+    @Transactional
     public SupplierDetailDto update(Long id, SupplierRequest request) {
         repository.findById(id).orElseThrow(() -> new SupplierNotFoundException(id));
         Supplier supplier = mapper.toDomain(request);
@@ -53,6 +57,7 @@ public class SupplierServiceImpl implements SupplierService {
     }
 
     @Override
+    @Transactional
     public void delete(Long id) {
         if (!repository.deleteById(id)) {
             throw new SupplierNotFoundException(id);

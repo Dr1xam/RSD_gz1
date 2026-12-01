@@ -8,10 +8,12 @@ import com.ua.Brickmart.web.dto.BrickCardDto;
 import com.ua.Brickmart.web.dto.BrickDetailDto;
 import com.ua.Brickmart.web.dto.BrickRequest;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
+@Transactional(readOnly = true)
 public class BrickServiceImpl implements BrickService {
 
     private final BrickRepository repository;
@@ -38,6 +40,7 @@ public class BrickServiceImpl implements BrickService {
     }
 
     @Override
+    @Transactional
     public BrickDetailDto create(BrickRequest request) {
         Brick brick = mapper.toDomain(request);
         brick.setId(null);
@@ -45,6 +48,7 @@ public class BrickServiceImpl implements BrickService {
     }
 
     @Override
+    @Transactional
     public BrickDetailDto update(Long id, BrickRequest request) {
         repository.findById(id).orElseThrow(() -> new BrickNotFoundException(id));
         Brick brick = mapper.toDomain(request);
@@ -53,6 +57,7 @@ public class BrickServiceImpl implements BrickService {
     }
 
     @Override
+    @Transactional
     public void delete(Long id) {
         if (!repository.deleteById(id)) {
             throw new BrickNotFoundException(id);
