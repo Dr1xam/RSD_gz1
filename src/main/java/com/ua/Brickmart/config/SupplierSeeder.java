@@ -19,6 +19,9 @@ public class SupplierSeeder implements ApplicationRunner {
 
     @Override
     public void run(ApplicationArguments args) {
+        if (!repository.findAll().isEmpty()) {
+            return; // дані вже є в БД — не дублюємо при перезапуску
+        }
         repository.save(new Supplier(null, "Керамейя", "Житомир", "+380412000101",
                 "sales@kerameya.ua", new BigDecimal("4.7"), 2, "/logos/kerameya.png", "Керамічна"));
         repository.save(new Supplier(null, "Євротон", "Київ", "+380442000202",
