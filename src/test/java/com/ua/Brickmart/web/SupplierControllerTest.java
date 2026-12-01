@@ -17,6 +17,7 @@ import java.util.List;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
@@ -132,5 +133,58 @@ class SupplierControllerTest {
 
         mockMvc.perform(delete("/api/suppliers/7"))
                 .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void getOne_returns404WithErrorBody() throws Exception {
+        when(supplierService.findById(999L)).thenThrow(new SupplierNotFoundException(999L));
+
+        mockMvc.perform(get("/api/suppliers/999"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.status").value(404))
+                .andExpect(jsonPath("$.error").value("Not Found"))
+                .andExpect(jsonPath("$.message").value("Постачальника з id=999 не знайдено"))
+                .andExpect(jsonPath("$.details").isEmpty());
+    }
+
+    @Test
+    void delete_returns404WithErrorBody() throws Exception {
+        doThrow(new SupplierNotFoundException(7L)).when(supplierService).delete(7L);
+
+        mockMvc.perform(delete("/api/suppliers/7"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.status").value(404))
+                .andExpect(jsonPath("$.message").value("Постачальника з id=7 не знайдено"));
+    }
+
+    @Test
+    void create_returns400WithValidationDetails() throws Exception {
+        mockMvc.perform(post("/api/suppliers")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"companyName":"","city":"Одеса","email":"not-an-email",
+                                 "rating":7,"deliveryDays":2,"specialization":"Керамічна"}
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400))
+                .andExpect(jsonPath("$.message").value("Помилка валідації"))
+                .andExpect(jsonPath("$.details").isArray())
+                .andExpect(jsonPath("$.details.length()").value(3));
+
+        verify(supplierService, never()).create(any());
+    }
+
+    @Test
+    void update_returns400WhenDeliveryDaysNegative() throws Exception {
+        mockMvc.perform(put("/api/suppliers/1")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"companyName":"Керамейя","city":"Житомир","deliveryDays":-1,
+                                 "specialization":"Керамічна"}
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.details[0]").value("deliveryDays: строк доставки має бути додатним"));
+
+        verify(supplierService, never()).update(any(), any());
     }
 }
