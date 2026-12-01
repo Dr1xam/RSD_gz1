@@ -1,16 +1,27 @@
 package com.ua.Brickmart.domain;
 
+import jakarta.persistence.*;
+
 import java.math.BigDecimal;
 
+@Entity
+@Table(name = "suppliers")
 public class Supplier {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(name = "company_name", nullable = false)
     private String companyName;
+    @Column(nullable = false)
     private String city;
     private String phone;
     private String email;
+    @Column(precision = 2, scale = 1)
     private BigDecimal rating;     // рейтинг 0.0–5.0
     private Integer deliveryDays;  // строк доставки в днях
     private String logoUrl;        // логотип (для картки)
+    @Column(nullable = false)
     private String specialization; // тип цегли, яку постачає (для фільтра)
 
     public Supplier() {
