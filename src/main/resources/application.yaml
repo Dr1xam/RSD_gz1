@@ -1,3 +1,11 @@
 spring:
   application:
     name: Brickmart
+  datasource:
+    url: jdbc:postgresql://localhost:5433/brickmart
+    username: brickmart
+    password: brickmart
+  jpa:
+    hibernate:
+      ddl-auto: update        # для навчання; у проді — validate/none + міграції
+    open-in-view: false       # вимикаємо OSIV
