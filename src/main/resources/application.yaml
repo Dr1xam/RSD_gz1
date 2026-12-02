@@ -7,7 +7,7 @@ spring:
     password: brickmart
   jpa:
     hibernate:
-      ddl-auto: update        # для навчання; у проді — validate/none + міграції
+      ddl-auto: validate      # схему веде Liquibase, Hibernate лише перевіряє
     open-in-view: false       # вимикаємо OSIV
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.yaml
