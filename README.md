@@ -1,24 +1,39 @@
 # Brickmart
 
 REST API магазину цегли на Spring Boot: цегла (`/api/bricks`) і постачальники (`/api/suppliers`).
+Дані зберігаються в PostgreSQL.
 
-Запуск тестів: `./mvnw test`
+## Запуск
 
-## Що покрито
+```bash
+docker compose up -d   # PostgreSQL на порту 5433
+./mvnw spring-boot:run
+```
 
-Сервіси (`BrickServiceImplTest`, `SupplierServiceImplTest`) — з mock-репозиторієм:
-- пошук за id, список, фільтр, створення, оновлення, видалення;
-- неіснуючий id — виняток «не знайдено».
+Тести: `./mvnw test` (потрібен Docker — Testcontainers сам піднімає Postgres).
 
-Контролери (`BrickControllerTest`, `SupplierControllerTest`) — `@WebMvcTest` + `MockMvc`:
-- усі CRUD-запити — `200` / `201` / `204`;
-- неіснуючий id — `404`;
-- невалідне тіло запиту — `400` зі списком помилок.
+## База даних
 
-## Що не покрито
+- `Brick` і `Supplier` — JPA-сутності (таблиці `bricks`, `suppliers`).
+- Репозиторії працюють через Spring Data JPA, сервіси й контролери не змінювались.
+- Стара in-memory реалізація лишилась під профілем `inmemory`.
 
-- Репозиторії, маппери й сидери — прості, у тестах сервісів вони підмінені mock-ами.
-- Наскрізні тести з реальним сервером — поки немає.
+Дані переживають перезапуск — після створення постачальника і рестарту:
+
+```
+$ docker exec brickmart-db psql -U brickmart -d brickmart -c "SELECT id, company_name, city FROM suppliers;"
+ id | company_name |  city
+----+--------------+---------
+  1 | Керамейя     | Житомир
+  ...
+  6 | Будмайстер   | Одеса
+```
+
+## Що покрито тестами
+
+- Сервіси — модульні тести з mock-репозиторієм.
+- Контролери — `@WebMvcTest` + `MockMvc`: CRUD, `404`, `400`.
+- Постачальники проти реального Postgres — Testcontainers: збереження, фільтр, оновлення, видалення.
 
 ## Формат помилки
 
