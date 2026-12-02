@@ -4,9 +4,13 @@ import com.ua.Brickmart.exception.BrickNotFoundException;
 import com.ua.Brickmart.service.BrickService;
 import com.ua.Brickmart.web.dto.BrickCardDto;
 import com.ua.Brickmart.web.dto.BrickDetailDto;
+import com.ua.Brickmart.web.dto.PageDto;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -14,6 +18,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.math.BigDecimal;
 import java.util.List;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doThrow;
@@ -160,5 +165,26 @@ class BrickControllerTest {
         mockMvc.perform(get("/api/bricks/abc"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.status").value(400));
+    }
+
+    @Test
+    void page_passesPageableAndReturnsMetadata() throws Exception {
+        when(brickService.findPage(any())).thenReturn(new PageDto<>(List.of(
+                new BrickCardDto(19L, "Цегла ручного формування", "Старий Град",
+                        new BigDecimal("45.00"), "/photos/ruchna.jpg")), 0, 2, 23, 12));
+
+        mockMvc.perform(get("/api/bricks/page").param("size", "2").param("sort", "price,desc"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content[0].price").value(45.00))
+                .andExpect(jsonPath("$.page").value(0))
+                .andExpect(jsonPath("$.size").value(2))
+                .andExpect(jsonPath("$.totalElements").value(23))
+                .andExpect(jsonPath("$.totalPages").value(12));
+
+        ArgumentCaptor<Pageable> captor = ArgumentCaptor.forClass(Pageable.class);
+        verify(brickService).findPage(captor.capture());
+        assertThat(captor.getValue().getPageSize()).isEqualTo(2);
+        assertThat(captor.getValue().getSort().getOrderFor("price").getDirection())
+                .isEqualTo(Sort.Direction.DESC);
     }
 }
