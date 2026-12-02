@@ -9,3 +9,5 @@ spring:
     hibernate:
       ddl-auto: update        # для навчання; у проді — validate/none + міграції
     open-in-view: false       # вимикаємо OSIV
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml

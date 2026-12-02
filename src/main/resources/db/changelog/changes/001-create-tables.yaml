@@ -1,0 +1,77 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-bricks
+      author: Dr1xam
+      changes:
+        - createTable:
+            tableName: bricks
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints: { primaryKey: true, nullable: false }
+              - column:
+                  name: name
+                  type: varchar(255)
+                  constraints: { nullable: false }
+              - column:
+                  name: manufacturer
+                  type: varchar(255)
+                  constraints: { nullable: false }
+              - column:
+                  name: price
+                  type: numeric(10,2)
+                  constraints: { nullable: false }
+              - column:
+                  name: weight
+                  type: integer
+              - column:
+                  name: photo_url
+                  type: varchar(255)
+              - column:
+                  name: description
+                  type: varchar(2000)
+              - column:
+                  name: brick_type
+                  type: varchar(255)
+
+  - changeSet:
+      id: 001-create-suppliers
+      author: Dr1xam
+      changes:
+        - createTable:
+            tableName: suppliers
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints: { primaryKey: true, nullable: false }
+              - column:
+                  name: company_name
+                  type: varchar(255)
+                  constraints: { nullable: false }
+              - column:
+                  name: city
+                  type: varchar(255)
+                  constraints: { nullable: false }
+              - column:
+                  name: phone
+                  type: varchar(255)
+              - column:
+                  name: email
+                  type: varchar(255)
+              - column:
+                  name: rating
+                  type: numeric(2,1)
+              - column:
+                  name: delivery_days
+                  type: integer
+              - column:
+                  name: logo_url
+                  type: varchar(255)
+              - column:
+                  name: specialization
+                  type: varchar(255)
+                  constraints: { nullable: false }
