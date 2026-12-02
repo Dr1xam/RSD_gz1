@@ -2,6 +2,8 @@ package com.ua.Brickmart.repository;
 
 import com.ua.Brickmart.domain.Brick;
 import org.springframework.context.annotation.Primary;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -20,6 +22,11 @@ public class JpaBrickRepositoryAdapter implements BrickRepository {
     @Override
     public List<Brick> findAll() {
         return jpa.findAll();
+    }
+
+    @Override
+    public Page<Brick> findAll(Pageable pageable) {
+        return jpa.findAll(pageable);
     }
 
     @Override

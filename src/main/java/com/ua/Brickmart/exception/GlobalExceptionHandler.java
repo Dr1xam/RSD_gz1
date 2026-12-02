@@ -1,5 +1,6 @@
 package com.ua.Brickmart.exception;
 
+import org.springframework.data.core.PropertyReferenceException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -39,5 +40,12 @@ public class GlobalExceptionHandler {
     public ErrorResponse handleTypeMismatch(MethodArgumentTypeMismatchException ex) {
         return new ErrorResponse(400, "Bad Request",
                 "Некоректне значення параметра '" + ex.getName() + "'", List.of());
+    }
+
+    @ExceptionHandler(PropertyReferenceException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErrorResponse handleBadSort(PropertyReferenceException ex) {
+        return new ErrorResponse(400, "Bad Request",
+                "Некоректне поле сортування '" + ex.getPropertyName() + "'", List.of());
     }
 }
