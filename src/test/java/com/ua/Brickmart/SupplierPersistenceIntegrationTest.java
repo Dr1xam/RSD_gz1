@@ -29,7 +29,7 @@ class SupplierPersistenceIntegrationTest {
     }
 
     @Test
-    void seederFillsDatabase() {
+    void migrationsFillDatabase() {
         assertThat(repository.findAll()).hasSizeGreaterThanOrEqualTo(5);
     }
 
