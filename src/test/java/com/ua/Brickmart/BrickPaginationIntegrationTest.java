@@ -22,7 +22,7 @@ class BrickPaginationIntegrationTest {
 
     @Test
     void migrationsSeedAllBricks() {
-        PageDto<BrickCardDto> page = service.findPage(PageRequest.of(0, 5));
+        PageDto<BrickCardDto> page = service.findPage(null, PageRequest.of(0, 5));
 
         assertThat(page.totalElements()).isGreaterThanOrEqualTo(23);
         assertThat(page.content()).hasSize(5);
@@ -30,7 +30,7 @@ class BrickPaginationIntegrationTest {
 
     @Test
     void sortsByPriceDescending() {
-        PageDto<BrickCardDto> page = service.findPage(PageRequest.of(0, 3, Sort.by("price").descending()));
+        PageDto<BrickCardDto> page = service.findPage(null, PageRequest.of(0, 3, Sort.by("price").descending()));
 
         assertThat(page.content()).extracting(BrickCardDto::price)
                 .isSortedAccordingTo((a, b) -> b.compareTo(a));
@@ -39,8 +39,8 @@ class BrickPaginationIntegrationTest {
 
     @Test
     void lastPageContainsRemainder() {
-        PageDto<BrickCardDto> first = service.findPage(PageRequest.of(0, 10, Sort.by("id")));
-        PageDto<BrickCardDto> last = service.findPage(PageRequest.of(first.totalPages() - 1, 10, Sort.by("id")));
+        PageDto<BrickCardDto> first = service.findPage(null, PageRequest.of(0, 10, Sort.by("id")));
+        PageDto<BrickCardDto> last = service.findPage(null, PageRequest.of(first.totalPages() - 1, 10, Sort.by("id")));
 
         assertThat(last.content()).hasSize((int) (first.totalElements() - 10L * (first.totalPages() - 1)));
     }

@@ -43,8 +43,10 @@ public class BrickServiceImpl implements BrickService {
     }
 
     @Override
-    public PageDto<BrickCardDto> findPage(Pageable pageable) {
-        Page<Brick> page = repository.findAll(pageable);
+    public PageDto<BrickCardDto> findPage(String brickType, Pageable pageable) {
+        Page<Brick> page = (brickType == null || brickType.isBlank())
+                ? repository.findAll(pageable)
+                : repository.findByBrickType(brickType, pageable);
         return new PageDto<>(page.getContent().stream().map(mapper::toCard).toList(),
                 page.getNumber(), page.getSize(), page.getTotalElements(), page.getTotalPages());
     }

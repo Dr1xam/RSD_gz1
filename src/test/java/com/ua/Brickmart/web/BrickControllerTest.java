@@ -169,7 +169,7 @@ class BrickControllerTest {
 
     @Test
     void page_passesPageableAndReturnsMetadata() throws Exception {
-        when(brickService.findPage(any())).thenReturn(new PageDto<>(List.of(
+        when(brickService.findPage(any(), any())).thenReturn(new PageDto<>(List.of(
                 new BrickCardDto(19L, "Цегла ручного формування", "Старий Град",
                         new BigDecimal("45.00"), "/photos/ruchna.jpg")), 0, 2, 23, 12));
 
@@ -182,7 +182,7 @@ class BrickControllerTest {
                 .andExpect(jsonPath("$.totalPages").value(12));
 
         ArgumentCaptor<Pageable> captor = ArgumentCaptor.forClass(Pageable.class);
-        verify(brickService).findPage(captor.capture());
+        verify(brickService).findPage(eq(null), captor.capture());
         assertThat(captor.getValue().getPageSize()).isEqualTo(2);
         assertThat(captor.getValue().getSort().getOrderFor("price").getDirection())
                 .isEqualTo(Sort.Direction.DESC);

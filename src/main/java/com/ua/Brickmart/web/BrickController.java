@@ -29,8 +29,9 @@ public class BrickController {
     }
 
     @GetMapping("/page")
-    public PageDto<BrickCardDto> page(Pageable pageable) {
-        return brickService.findPage(pageable);
+    public PageDto<BrickCardDto> page(@RequestParam(required = false) String brickType,
+                                      Pageable pageable) {
+        return brickService.findPage(brickType, pageable);
     }
 
     @GetMapping("/{id}")

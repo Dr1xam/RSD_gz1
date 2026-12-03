@@ -45,6 +45,11 @@ public class JpaBrickRepositoryAdapter implements BrickRepository {
     }
 
     @Override
+    public Page<Brick> findByBrickType(String brickType, Pageable pageable) {
+        return jpa.findByBrickTypeIgnoreCase(brickType, pageable);
+    }
+
+    @Override
     public boolean deleteById(Long id) {
         if (!jpa.existsById(id)) {
             return false;

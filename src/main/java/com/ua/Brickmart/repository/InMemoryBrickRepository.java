@@ -50,6 +50,11 @@ public class InMemoryBrickRepository implements BrickRepository {
     }
 
     @Override
+    public Page<Brick> findByBrickType(String brickType, Pageable pageable) {
+        return InMemoryPaging.page(findByBrickType(brickType), pageable, Comparator.comparing(Brick::getId));
+    }
+
+    @Override
     public boolean deleteById(Long id) {
         return storage.remove(id) != null;
     }
