@@ -4,6 +4,7 @@ import com.ua.Brickmart.service.SupplierService;
 import com.ua.Brickmart.web.dto.SupplierCardDto;
 import com.ua.Brickmart.web.dto.SupplierDetailDto;
 import com.ua.Brickmart.web.dto.SupplierRequest;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -32,12 +33,12 @@ public class SupplierController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public SupplierDetailDto create(@RequestBody SupplierRequest request) {
+    public SupplierDetailDto create(@Valid @RequestBody SupplierRequest request) {
         return supplierService.create(request);
     }
 
     @PutMapping("/{id}")
-    public SupplierDetailDto update(@PathVariable Long id, @RequestBody SupplierRequest request) {
+    public SupplierDetailDto update(@PathVariable Long id, @Valid @RequestBody SupplierRequest request) {
         return supplierService.update(id, request);
     }
 

@@ -54,4 +54,9 @@ curl -i -X PUT http://localhost:8080/api/suppliers/1 \
 
 # видалити (204 / 404)
 curl -i -X DELETE http://localhost:8080/api/suppliers/2
+
+# невалідний запит: порожня назва, рейтинг > 5, некоректний email → 400
+curl -i -X POST http://localhost:8080/api/suppliers \
+  -H "Content-Type: application/json" \
+  -d '{"companyName":"","city":"Одеса","email":"not-an-email","rating":7,"deliveryDays":2,"specialization":"Керамічна"}'
 ```
