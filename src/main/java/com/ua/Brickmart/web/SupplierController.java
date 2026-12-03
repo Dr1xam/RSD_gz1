@@ -4,7 +4,9 @@ import com.ua.Brickmart.service.SupplierService;
 import com.ua.Brickmart.web.dto.SupplierCardDto;
 import com.ua.Brickmart.web.dto.SupplierDetailDto;
 import com.ua.Brickmart.web.dto.SupplierRequest;
+import com.ua.Brickmart.web.dto.PageDto;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -24,6 +26,17 @@ public class SupplierController {
     @GetMapping
     public List<SupplierCardDto> list(@RequestParam(required = false) String specialization) {
         return supplierService.findAll(specialization);
+    }
+
+    @GetMapping("/page")
+    public PageDto<SupplierCardDto> page(@RequestParam(required = false) String specialization,
+                                         Pageable pageable) {
+        return supplierService.findPage(specialization, pageable);
+    }
+
+    @GetMapping("/fast-delivery")
+    public PageDto<SupplierCardDto> fastDelivery(Pageable pageable) {
+        return supplierService.findFastDelivery(pageable);
     }
 
     @GetMapping("/{id}")

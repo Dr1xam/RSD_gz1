@@ -34,7 +34,9 @@ $ docker exec brickmart-db psql -U brickmart -d brickmart -c "SELECT id, company
 
 - `001-create-tables` — таблиці `bricks` і `suppliers`;
 - `002-seed-data` — 20 цеглин і 5 постачальників;
-- `003-more-bricks` — ще 3 цеглини.
+- `003-more-bricks` — ще 3 цеглини;
+- `004-more-suppliers` — ще 15 постачальників;
+- `005-view-and-function` — view `suppliers_fast_delivery` і функція `count_bricks_by_type`.
 
 Застосовані changeSet'и записуються в таблицю `databasechangelog`, тому при перезапуску вони не виконуються вдруге.
 
@@ -67,11 +69,20 @@ Validation Failed:
 
 `page` рахується з 0, `size` за замовчуванням 20. Невідоме поле в `sort` — `400`.
 
+- `GET /api/bricks/page?brickType=...` — фільтр через похідний метод `findByBrickTypeIgnoreCase(type, pageable)`;
+- `GET /api/suppliers/page?specialization=...` — фільтр через `@Query` (параметр необов'язковий).
+
+## View і функція
+
+- `GET /api/suppliers/fast-delivery` — сторінка з view `suppliers_fast_delivery` (доставка до 2 днів), нативний запит + `countQuery`.
+- `GET /api/bricks/count?brickType=Шамотна` — виклик функції `count_bricks_by_type`, відповідь `{"brickType":"Шамотна","count":4}`.
+
 ## Що покрито тестами
 
 - Сервіси — модульні тести з mock-репозиторієм.
 - Контролери — `@WebMvcTest` + `MockMvc`: CRUD, `404`, `400`.
-- Проти реального Postgres (Testcontainers): збереження постачальників, пагінація й сортування цеглин.
+- Проти реального Postgres (Testcontainers): CRUD, пагінація (25 записів, `size=10`), фільтри, view і функція.
+  Контейнер один на всі тести, перед кожним тестом таблиці очищаються, тож кожен тест створює свої дані.
 
 ## Формат помилки
 

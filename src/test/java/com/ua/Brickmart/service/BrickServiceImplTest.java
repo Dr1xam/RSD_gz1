@@ -9,6 +9,7 @@ import com.ua.Brickmart.web.dto.BrickDetailDto;
 import com.ua.Brickmart.web.dto.BrickRequest;
 import com.ua.Brickmart.web.dto.PageDto;
 import org.junit.jupiter.api.Test;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -116,12 +117,21 @@ class BrickServiceImplTest {
         PageRequest pageable = PageRequest.of(1, 2, Sort.by("price"));
         when(repository.findAll(pageable)).thenReturn(new PageImpl<>(List.of(sampleBrick()), pageable, 5));
 
-        PageDto<BrickCardDto> page = service.findPage(pageable);
+        PageDto<BrickCardDto> page = service.findPage(null, pageable);
 
         assertThat(page.content()).extracting(BrickCardDto::name).containsExactly("Цегла силікатна М200");
         assertThat(page.page()).isEqualTo(1);
         assertThat(page.size()).isEqualTo(2);
         assertThat(page.totalElements()).isEqualTo(5);
         assertThat(page.totalPages()).isEqualTo(3);
+    }
+
+    @Test
+    void findPage_withType_usesFilteredQuery() {
+        PageRequest pageable = PageRequest.of(0, 10);
+        when(repository.findByBrickType("Шамотна", pageable)).thenReturn(Page.empty(pageable));
+
+        assertThat(service.findPage("Шамотна", pageable).totalElements()).isZero();
+        verify(repository, never()).findAll(pageable);
     }
 }

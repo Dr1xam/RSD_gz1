@@ -1,0 +1,187 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-more-suppliers
+      author: Dr1xam
+      changes:
+        - insert:
+            tableName: suppliers
+            columns:
+              - column: {name: id, valueNumeric: 6}
+              - column: {name: company_name, value: "Будмайстер"}
+              - column: {name: city, value: "Одеса"}
+              - column: {name: phone, value: "+380482000606"}
+              - column: {name: email, value: "sales@budmaister.ua"}
+              - column: {name: rating, valueNumeric: 4.3}
+              - column: {name: delivery_days, valueNumeric: 2}
+              - column: {name: logo_url, value: "/logos/budmaister.png"}
+              - column: {name: specialization, value: "Керамічна"}
+        - insert:
+            tableName: suppliers
+            columns:
+              - column: {name: id, valueNumeric: 7}
+              - column: {name: company_name, value: "Дніпро-Кераміка"}
+              - column: {name: city, value: "Дніпро"}
+              - column: {name: phone, value: "+380562000707"}
+              - column: {name: email, value: "order@dnipro-keramika.ua"}
+              - column: {name: rating, valueNumeric: 4.4}
+              - column: {name: delivery_days, valueNumeric: 2}
+              - column: {name: logo_url, value: "/logos/dnipro-keramika.png"}
+              - column: {name: specialization, value: "Керамічна"}
+        - insert:
+            tableName: suppliers
+            columns:
+              - column: {name: id, valueNumeric: 8}
+              - column: {name: company_name, value: "Поділля Брік"}
+              - column: {name: city, value: "Вінниця"}
+              - column: {name: phone, value: "+380432000808"}
+              - column: {name: email, value: "info@podillia-brick.ua"}
+              - column: {name: rating, valueNumeric: 4.0}
+              - column: {name: delivery_days, valueNumeric: 3}
+              - column: {name: logo_url, value: "/logos/podillia-brick.png"}
+              - column: {name: specialization, value: "Керамічна"}
+        - insert:
+            tableName: suppliers
+            columns:
+              - column: {name: id, valueNumeric: 9}
+              - column: {name: company_name, value: "Карпатський Клінкер"}
+              - column: {name: city, value: "Ужгород"}
+              - column: {name: phone, value: "+380312000909"}
+              - column: {name: email, value: "sales@karpaty-klinker.ua"}
+              - column: {name: rating, valueNumeric: 4.8}
+              - column: {name: delivery_days, valueNumeric: 5}
+              - column: {name: logo_url, value: "/logos/karpaty-klinker.png"}
+              - column: {name: specialization, value: "Клінкерна"}
+        - insert:
+            tableName: suppliers
+            columns:
+              - column: {name: id, valueNumeric: 10}
+              - column: {name: company_name, value: "Біла Цегла"}
+              - column: {name: city, value: "Чернігів"}
+              - column: {name: phone, value: "+380462001010"}
+              - column: {name: email, value: "bila@cehla.ua"}
+              - column: {name: rating, valueNumeric: 3.9}
+              - column: {name: delivery_days, valueNumeric: 3}
+              - column: {name: logo_url, value: "/logos/bila-cehla.png"}
+              - column: {name: specialization, value: "Силікатна"}
+        - insert:
+            tableName: suppliers
+            columns:
+              - column: {name: id, valueNumeric: 11}
+              - column: {name: company_name, value: "Силікат Схід"}
+              - column: {name: city, value: "Харків"}
+              - column: {name: phone, value: "+380572001111"}
+              - column: {name: email, value: "east@silikat.ua"}
+              - column: {name: rating, valueNumeric: 4.2}
+              - column: {name: delivery_days, valueNumeric: 2}
+              - column: {name: logo_url, value: "/logos/silikat-shid.png"}
+              - column: {name: specialization, value: "Силікатна"}
+        - insert:
+            tableName: suppliers
+            columns:
+              - column: {name: id, valueNumeric: 12}
+              - column: {name: company_name, value: "ПічБуд"}
+              - column: {name: city, value: "Полтава"}
+              - column: {name: phone, value: "+380532001212"}
+              - column: {name: email, value: "pich@budpich.ua"}
+              - column: {name: rating, valueNumeric: 4.6}
+              - column: {name: delivery_days, valueNumeric: 4}
+              - column: {name: logo_url, value: "/logos/pichbud.png"}
+              - column: {name: specialization, value: "Шамотна"}
+        - insert:
+            tableName: suppliers
+            columns:
+              - column: {name: id, valueNumeric: 13}
+              - column: {name: company_name, value: "Стоун Брік"}
+              - column: {name: city, value: "Київ"}
+              - column: {name: phone, value: "+380442001313"}
+              - column: {name: email, value: "stone@brick.ua"}
+              - column: {name: rating, valueNumeric: 4.5}
+              - column: {name: delivery_days, valueNumeric: 1}
+              - column: {name: logo_url, value: "/logos/stone-brick.png"}
+              - column: {name: specialization, value: "Гіперпресована"}
+        - insert:
+            tableName: suppliers
+            columns:
+              - column: {name: id, valueNumeric: 14}
+              - column: {name: company_name, value: "Старий Град"}
+              - column: {name: city, value: "Львів"}
+              - column: {name: phone, value: "+380322001414"}
+              - column: {name: email, value: "old@stariy-grad.ua"}
+              - column: {name: rating, valueNumeric: 4.9}
+              - column: {name: delivery_days, valueNumeric: 6}
+              - column: {name: logo_url, value: "/logos/stariy-grad.png"}
+              - column: {name: specialization, value: "Керамічна"}
+        - insert:
+            tableName: suppliers
+            columns:
+              - column: {name: id, valueNumeric: 15}
+              - column: {name: company_name, value: "Волинь Буд"}
+              - column: {name: city, value: "Луцьк"}
+              - column: {name: phone, value: "+380332001515"}
+              - column: {name: email, value: "volyn@bud.ua"}
+              - column: {name: rating, valueNumeric: 3.7}
+              - column: {name: delivery_days, valueNumeric: 4}
+              - column: {name: logo_url, value: "/logos/volyn-bud.png"}
+              - column: {name: specialization, value: "Керамічна"}
+        - insert:
+            tableName: suppliers
+            columns:
+              - column: {name: id, valueNumeric: 16}
+              - column: {name: company_name, value: "Клінкер Захід"}
+              - column: {name: city, value: "Тернопіль"}
+              - column: {name: phone, value: "+380352001616"}
+              - column: {name: email, value: "zakhid@klinker.ua"}
+              - column: {name: rating, valueNumeric: 4.3}
+              - column: {name: delivery_days, valueNumeric: 3}
+              - column: {name: logo_url, value: "/logos/klinker-zakhid.png"}
+              - column: {name: specialization, value: "Клінкерна"}
+        - insert:
+            tableName: suppliers
+            columns:
+              - column: {name: id, valueNumeric: 17}
+              - column: {name: company_name, value: "ВогнеСтоп"}
+              - column: {name: city, value: "Запоріжжя"}
+              - column: {name: phone, value: "+380612001717"}
+              - column: {name: email, value: "stop@vogne.ua"}
+              - column: {name: rating, valueNumeric: 4.1}
+              - column: {name: delivery_days, valueNumeric: 4}
+              - column: {name: logo_url, value: "/logos/vognestop.png"}
+              - column: {name: specialization, value: "Шамотна"}
+        - insert:
+            tableName: suppliers
+            columns:
+              - column: {name: id, valueNumeric: 18}
+              - column: {name: company_name, value: "Гіперпрес-Юг"}
+              - column: {name: city, value: "Миколаїв"}
+              - column: {name: phone, value: "+380512001818"}
+              - column: {name: email, value: "yug@hyperpress.ua"}
+              - column: {name: rating, valueNumeric: 4.0}
+              - column: {name: delivery_days, valueNumeric: 3}
+              - column: {name: logo_url, value: "/logos/hyperpress-yug.png"}
+              - column: {name: specialization, value: "Гіперпресована"}
+        - insert:
+            tableName: suppliers
+            columns:
+              - column: {name: id, valueNumeric: 19}
+              - column: {name: company_name, value: "Черкаська Кераміка"}
+              - column: {name: city, value: "Черкаси"}
+              - column: {name: phone, value: "+380472001919"}
+              - column: {name: email, value: "ck@keramika.ua"}
+              - column: {name: rating, valueNumeric: 4.4}
+              - column: {name: delivery_days, valueNumeric: 2}
+              - column: {name: logo_url, value: "/logos/cherkasy-keramika.png"}
+              - column: {name: specialization, value: "Керамічна"}
+        - insert:
+            tableName: suppliers
+            columns:
+              - column: {name: id, valueNumeric: 20}
+              - column: {name: company_name, value: "Рівне Силікат"}
+              - column: {name: city, value: "Рівне"}
+              - column: {name: phone, value: "+380362002020"}
+              - column: {name: email, value: "rivne@silikat.ua"}
+              - column: {name: rating, valueNumeric: 3.6}
+              - column: {name: delivery_days, valueNumeric: 5}
+              - column: {name: logo_url, value: "/logos/rivne-silikat.png"}
+              - column: {name: specialization, value: "Силікатна"}
+        - sql:
+            sql: "ALTER TABLE suppliers ALTER COLUMN id RESTART WITH 21"

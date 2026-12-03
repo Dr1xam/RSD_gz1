@@ -1,10 +1,8 @@
 package com.ua.Brickmart.repository;
 
 import com.ua.Brickmart.domain.Brick;
-import org.springframework.beans.support.PropertyComparator;
 import org.springframework.context.annotation.Profile;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
 
@@ -26,19 +24,8 @@ public class InMemoryBrickRepository implements BrickRepository {
 
     @Override
     public Page<Brick> findAll(Pageable pageable) {
-        List<Brick> all = new ArrayList<>(storage.values());
-        Comparator<Brick> comparator = Comparator.comparing(Brick::getId);
-        if (pageable.getSort().isSorted()) {
-            comparator = null;
-            for (var order : pageable.getSort()) {
-                Comparator<Brick> next = new PropertyComparator<>(order.getProperty(), true, order.isAscending());
-                comparator = comparator == null ? next : comparator.thenComparing(next);
-            }
-        }
-        all.sort(comparator);
-        int from = (int) Math.min(pageable.getOffset(), all.size());
-        int to = Math.min(from + pageable.getPageSize(), all.size());
-        return new PageImpl<>(all.subList(from, to), pageable, all.size());
+        return InMemoryPaging.page(new ArrayList<>(storage.values()), pageable,
+                Comparator.comparing(Brick::getId));
     }
 
     @Override
@@ -60,6 +47,16 @@ public class InMemoryBrickRepository implements BrickRepository {
         return storage.values().stream()
                 .filter(b -> brickType.equalsIgnoreCase(b.getBrickType()))
                 .toList();
+    }
+
+    @Override
+    public Page<Brick> findByBrickType(String brickType, Pageable pageable) {
+        return InMemoryPaging.page(findByBrickType(brickType), pageable, Comparator.comparing(Brick::getId));
+    }
+
+    @Override
+    public long countByBrickType(String brickType) {
+        return findByBrickType(brickType).size();
     }
 
     @Override

@@ -1,0 +1,25 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-view-suppliers-fast-delivery
+      author: Dr1xam
+      changes:
+        - createView:
+            viewName: suppliers_fast_delivery
+            replaceIfExists: true
+            selectQuery: >
+              SELECT * FROM suppliers WHERE delivery_days <= 2
+
+  - changeSet:
+      id: 005-function-count-bricks-by-type
+      author: Dr1xam
+      changes:
+        - sql:
+            splitStatements: false
+            sql: >
+              CREATE OR REPLACE FUNCTION count_bricks_by_type(p_type VARCHAR)
+              RETURNS BIGINT AS $$
+                SELECT COUNT(*) FROM bricks WHERE LOWER(brick_type) = LOWER(p_type);
+              $$ LANGUAGE sql STABLE;
+      rollback:
+        - sql:
+            sql: DROP FUNCTION IF EXISTS count_bricks_by_type(VARCHAR);

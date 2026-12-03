@@ -2,6 +2,8 @@ package com.ua.Brickmart.repository;
 
 import com.ua.Brickmart.domain.Supplier;
 import org.springframework.context.annotation.Primary;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -35,6 +37,16 @@ public class JpaSupplierRepositoryAdapter implements SupplierRepository {
     @Override
     public List<Supplier> findBySpecialization(String specialization) {
         return jpa.findBySpecializationIgnoreCase(specialization);
+    }
+
+    @Override
+    public Page<Supplier> findPage(String specialization, Pageable pageable) {
+        return jpa.findPage(specialization, pageable);
+    }
+
+    @Override
+    public Page<Supplier> findFastDelivery(Pageable pageable) {
+        return jpa.findFastDelivery(pageable);
     }
 
     @Override

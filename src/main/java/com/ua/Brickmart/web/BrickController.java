@@ -4,6 +4,7 @@ import com.ua.Brickmart.service.BrickService;
 import com.ua.Brickmart.web.dto.BrickCardDto;
 import com.ua.Brickmart.web.dto.BrickDetailDto;
 import com.ua.Brickmart.web.dto.BrickRequest;
+import com.ua.Brickmart.web.dto.BrickTypeCountDto;
 import com.ua.Brickmart.web.dto.PageDto;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Pageable;
@@ -29,8 +30,14 @@ public class BrickController {
     }
 
     @GetMapping("/page")
-    public PageDto<BrickCardDto> page(Pageable pageable) {
-        return brickService.findPage(pageable);
+    public PageDto<BrickCardDto> page(@RequestParam(required = false) String brickType,
+                                      Pageable pageable) {
+        return brickService.findPage(brickType, pageable);
+    }
+
+    @GetMapping("/count")
+    public BrickTypeCountDto countByType(@RequestParam String brickType) {
+        return brickService.countByType(brickType);
     }
 
     @GetMapping("/{id}")
