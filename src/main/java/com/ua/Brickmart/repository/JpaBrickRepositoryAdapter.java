@@ -50,6 +50,11 @@ public class JpaBrickRepositoryAdapter implements BrickRepository {
     }
 
     @Override
+    public long countByBrickType(String brickType) {
+        return jpa.countByTypeFunction(brickType);
+    }
+
+    @Override
     public boolean deleteById(Long id) {
         if (!jpa.existsById(id)) {
             return false;

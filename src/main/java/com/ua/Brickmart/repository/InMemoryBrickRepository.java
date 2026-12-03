@@ -55,6 +55,11 @@ public class InMemoryBrickRepository implements BrickRepository {
     }
 
     @Override
+    public long countByBrickType(String brickType) {
+        return findByBrickType(brickType).size();
+    }
+
+    @Override
     public boolean deleteById(Long id) {
         return storage.remove(id) != null;
     }

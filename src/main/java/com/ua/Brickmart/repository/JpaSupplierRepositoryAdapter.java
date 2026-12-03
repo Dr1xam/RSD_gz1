@@ -45,6 +45,11 @@ public class JpaSupplierRepositoryAdapter implements SupplierRepository {
     }
 
     @Override
+    public Page<Supplier> findFastDelivery(Pageable pageable) {
+        return jpa.findFastDelivery(pageable);
+    }
+
+    @Override
     public boolean deleteById(Long id) {
         if (!jpa.existsById(id)) {
             return false;

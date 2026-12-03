@@ -50,6 +50,15 @@ public class InMemorySupplierRepository implements SupplierRepository {
     }
 
     @Override
+    public Page<Supplier> findFastDelivery(Pageable pageable) {
+        List<Supplier> fast = storage.values().stream()
+                .filter(s -> s.getDeliveryDays() != null && s.getDeliveryDays() <= 2)
+                .toList();
+        return InMemoryPaging.page(fast, pageable,
+                Comparator.comparing(Supplier::getDeliveryDays).thenComparing(Supplier::getId));
+    }
+
+    @Override
     public boolean deleteById(Long id) {
         return storage.remove(id) != null;
     }

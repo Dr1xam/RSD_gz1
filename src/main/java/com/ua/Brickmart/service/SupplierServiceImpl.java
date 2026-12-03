@@ -9,6 +9,7 @@ import com.ua.Brickmart.web.dto.SupplierDetailDto;
 import com.ua.Brickmart.web.dto.SupplierRequest;
 import com.ua.Brickmart.web.dto.PageDto;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -45,7 +46,17 @@ public class SupplierServiceImpl implements SupplierService {
     @Override
     public PageDto<SupplierCardDto> findPage(String specialization, Pageable pageable) {
         String filter = (specialization == null || specialization.isBlank()) ? null : specialization;
-        Page<Supplier> page = repository.findPage(filter, pageable);
+        return toPageDto(repository.findPage(filter, pageable));
+    }
+
+    @Override
+    public PageDto<SupplierCardDto> findFastDelivery(Pageable pageable) {
+        // порядок задано у view-запиті, тому сортування з запиту не передаємо
+        return toPageDto(repository.findFastDelivery(
+                PageRequest.of(pageable.getPageNumber(), pageable.getPageSize())));
+    }
+
+    private PageDto<SupplierCardDto> toPageDto(Page<Supplier> page) {
         return new PageDto<>(page.getContent().stream().map(mapper::toCard).toList(),
                 page.getNumber(), page.getSize(), page.getTotalElements(), page.getTotalPages());
     }

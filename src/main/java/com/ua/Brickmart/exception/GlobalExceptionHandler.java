@@ -4,6 +4,7 @@ import org.springframework.data.core.PropertyReferenceException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -47,5 +48,12 @@ public class GlobalExceptionHandler {
     public ErrorResponse handleBadSort(PropertyReferenceException ex) {
         return new ErrorResponse(400, "Bad Request",
                 "Некоректне поле сортування '" + ex.getPropertyName() + "'", List.of());
+    }
+
+    @ExceptionHandler(MissingServletRequestParameterException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErrorResponse handleMissingParam(MissingServletRequestParameterException ex) {
+        return new ErrorResponse(400, "Bad Request",
+                "Відсутній обов'язковий параметр '" + ex.getParameterName() + "'", List.of());
     }
 }

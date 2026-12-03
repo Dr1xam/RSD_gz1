@@ -34,6 +34,11 @@ public class SupplierController {
         return supplierService.findPage(specialization, pageable);
     }
 
+    @GetMapping("/fast-delivery")
+    public PageDto<SupplierCardDto> fastDelivery(Pageable pageable) {
+        return supplierService.findFastDelivery(pageable);
+    }
+
     @GetMapping("/{id}")
     public SupplierDetailDto getOne(@PathVariable Long id) {
         return supplierService.findById(id);

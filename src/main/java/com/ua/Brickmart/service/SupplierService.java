@@ -11,6 +11,7 @@ public interface SupplierService {
     SupplierDetailDto findById(Long id);
     List<SupplierCardDto> findAll(String specialization);
     PageDto<SupplierCardDto> findPage(String specialization, Pageable pageable);
+    PageDto<SupplierCardDto> findFastDelivery(Pageable pageable);
     SupplierDetailDto create(SupplierRequest request);
     SupplierDetailDto update(Long id, SupplierRequest request);
     void delete(Long id);

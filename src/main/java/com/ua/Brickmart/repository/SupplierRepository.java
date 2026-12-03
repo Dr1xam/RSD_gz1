@@ -13,5 +13,6 @@ public interface SupplierRepository {
     Supplier save(Supplier supplier);
     List<Supplier> findBySpecialization(String specialization);
     Page<Supplier> findPage(String specialization, Pageable pageable);
+    Page<Supplier> findFastDelivery(Pageable pageable);
     boolean deleteById(Long id);
 }
