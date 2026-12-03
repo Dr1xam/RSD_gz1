@@ -7,6 +7,9 @@ import com.ua.Brickmart.service.mapper.BrickMapper;
 import com.ua.Brickmart.web.dto.BrickCardDto;
 import com.ua.Brickmart.web.dto.BrickDetailDto;
 import com.ua.Brickmart.web.dto.BrickRequest;
+import com.ua.Brickmart.web.dto.PageDto;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -37,6 +40,13 @@ public class BrickServiceImpl implements BrickService {
                 ? repository.findAll()
                 : repository.findByBrickType(brickType);
         return bricks.stream().map(mapper::toCard).toList();
+    }
+
+    @Override
+    public PageDto<BrickCardDto> findPage(Pageable pageable) {
+        Page<Brick> page = repository.findAll(pageable);
+        return new PageDto<>(page.getContent().stream().map(mapper::toCard).toList(),
+                page.getNumber(), page.getSize(), page.getTotalElements(), page.getTotalPages());
     }
 
     @Override

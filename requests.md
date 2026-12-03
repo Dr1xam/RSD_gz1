@@ -7,6 +7,9 @@ curl http://localhost:8080/api/bricks
 # фільтр за типом
 curl "http://localhost:8080/api/bricks?brickType=Керамічна"
 
+# сторінка цеглин: 2 найдорожчі
+curl "http://localhost:8080/api/bricks/page?size=2&sort=price,desc"
+
 # одна цеглина з деталями
 curl http://localhost:8080/api/bricks/1
 

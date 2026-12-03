@@ -7,7 +7,11 @@ import com.ua.Brickmart.service.mapper.BrickMapper;
 import com.ua.Brickmart.web.dto.BrickCardDto;
 import com.ua.Brickmart.web.dto.BrickDetailDto;
 import com.ua.Brickmart.web.dto.BrickRequest;
+import com.ua.Brickmart.web.dto.PageDto;
 import org.junit.jupiter.api.Test;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -105,5 +109,19 @@ class BrickServiceImplTest {
 
         assertThatThrownBy(() -> service.delete(7L))
                 .isInstanceOf(BrickNotFoundException.class);
+    }
+
+    @Test
+    void findPage_mapsContentAndMetadata() {
+        PageRequest pageable = PageRequest.of(1, 2, Sort.by("price"));
+        when(repository.findAll(pageable)).thenReturn(new PageImpl<>(List.of(sampleBrick()), pageable, 5));
+
+        PageDto<BrickCardDto> page = service.findPage(pageable);
+
+        assertThat(page.content()).extracting(BrickCardDto::name).containsExactly("Цегла силікатна М200");
+        assertThat(page.page()).isEqualTo(1);
+        assertThat(page.size()).isEqualTo(2);
+        assertThat(page.totalElements()).isEqualTo(5);
+        assertThat(page.totalPages()).isEqualTo(3);
     }
 }

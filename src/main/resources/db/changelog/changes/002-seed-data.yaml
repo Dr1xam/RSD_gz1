@@ -1,0 +1,294 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-seed-bricks
+      author: Dr1xam
+      changes:
+        - insert:
+            tableName: bricks
+            columns:
+              - column: {name: id, valueNumeric: 1}
+              - column: {name: name, value: "Цегла рядова повнотіла М150"}
+              - column: {name: manufacturer, value: "Керамейя"}
+              - column: {name: price, valueNumeric: 9.50}
+              - column: {name: weight, valueNumeric: 3500}
+              - column: {name: photo_url, value: "/photos/ryadova-m150.jpg"}
+              - column: {name: description, value: "Класична червона цегла для несучих стін і фундаментів."}
+              - column: {name: brick_type, value: "Керамічна"}
+        - insert:
+            tableName: bricks
+            columns:
+              - column: {name: id, valueNumeric: 2}
+              - column: {name: name, value: "Цегла облицювальна пустотіла"}
+              - column: {name: manufacturer, value: "Євротон"}
+              - column: {name: price, valueNumeric: 14.80}
+              - column: {name: weight, valueNumeric: 2600}
+              - column: {name: photo_url, value: "/photos/oblytsyuvalna.jpg"}
+              - column: {name: description, value: "Рівна гладка поверхня для фасадного опорядження."}
+              - column: {name: brick_type, value: "Керамічна"}
+        - insert:
+            tableName: bricks
+            columns:
+              - column: {name: id, valueNumeric: 3}
+              - column: {name: name, value: "Цегла силікатна М200"}
+              - column: {name: manufacturer, value: "Сілікат-Буд"}
+              - column: {name: price, valueNumeric: 8.20}
+              - column: {name: weight, valueNumeric: 3700}
+              - column: {name: photo_url, value: "/photos/sylikatna-m200.jpg"}
+              - column: {name: description, value: "Біла цегла з вапна та піску, висока міцність."}
+              - column: {name: brick_type, value: "Силікатна"}
+        - insert:
+            tableName: bricks
+            columns:
+              - column: {name: id, valueNumeric: 4}
+              - column: {name: name, value: "Клінкерна цегла Графіт"}
+              - column: {name: manufacturer, value: "Клінкер Плюс"}
+              - column: {name: price, valueNumeric: 32.00}
+              - column: {name: weight, valueNumeric: 2900}
+              - column: {name: photo_url, value: "/photos/klinker-grafit.jpg"}
+              - column: {name: description, value: "Морозостійка цегла з низьким водопоглинанням."}
+              - column: {name: brick_type, value: "Клінкерна"}
+        - insert:
+            tableName: bricks
+            columns:
+              - column: {name: id, valueNumeric: 5}
+              - column: {name: name, value: "Цегла шамотна ША-8"}
+              - column: {name: manufacturer, value: "Вогнетрив"}
+              - column: {name: price, valueNumeric: 27.50}
+              - column: {name: weight, valueNumeric: 3400}
+              - column: {name: photo_url, value: "/photos/shamotna-sha8.jpg"}
+              - column: {name: description, value: "Вогнетривка цегла для печей і камінів."}
+              - column: {name: brick_type, value: "Шамотна"}
+        - insert:
+            tableName: bricks
+            columns:
+              - column: {name: id, valueNumeric: 6}
+              - column: {name: name, value: "Цегла рядова пустотіла М100"}
+              - column: {name: manufacturer, value: "Керамейя"}
+              - column: {name: price, valueNumeric: 7.90}
+              - column: {name: weight, valueNumeric: 2700}
+              - column: {name: photo_url, value: "/photos/ryadova-m100.jpg"}
+              - column: {name: description, value: "Легка цегла для перегородок."}
+              - column: {name: brick_type, value: "Керамічна"}
+        - insert:
+            tableName: bricks
+            columns:
+              - column: {name: id, valueNumeric: 7}
+              - column: {name: name, value: "Цегла облицювальна Солома"}
+              - column: {name: manufacturer, value: "Євротон"}
+              - column: {name: price, valueNumeric: 16.40}
+              - column: {name: weight, valueNumeric: 2500}
+              - column: {name: photo_url, value: "/photos/oblytsyuvalna-soloma.jpg"}
+              - column: {name: description, value: "Світло-жовтий фасадний відтінок."}
+              - column: {name: brick_type, value: "Керамічна"}
+        - insert:
+            tableName: bricks
+            columns:
+              - column: {name: id, valueNumeric: 8}
+              - column: {name: name, value: "Цегла облицювальна Шоколад"}
+              - column: {name: manufacturer, value: "Євротон"}
+              - column: {name: price, valueNumeric: 17.20}
+              - column: {name: weight, valueNumeric: 2500}
+              - column: {name: photo_url, value: "/photos/oblytsyuvalna-shokolad.jpg"}
+              - column: {name: description, value: "Темно-коричневий фасадний відтінок."}
+              - column: {name: brick_type, value: "Керамічна"}
+        - insert:
+            tableName: bricks
+            columns:
+              - column: {name: id, valueNumeric: 9}
+              - column: {name: name, value: "Цегла силікатна потовщена"}
+              - column: {name: manufacturer, value: "Сілікат-Буд"}
+              - column: {name: price, valueNumeric: 9.10}
+              - column: {name: weight, valueNumeric: 4300}
+              - column: {name: photo_url, value: "/photos/sylikatna-1nf.jpg"}
+              - column: {name: description, value: "Потовщений формат 1,4НФ."}
+              - column: {name: brick_type, value: "Силікатна"}
+        - insert:
+            tableName: bricks
+            columns:
+              - column: {name: id, valueNumeric: 10}
+              - column: {name: name, value: "Цегла силікатна пустотіла"}
+              - column: {name: manufacturer, value: "Сілікат-Буд"}
+              - column: {name: price, valueNumeric: 7.60}
+              - column: {name: weight, valueNumeric: 3200}
+              - column: {name: photo_url, value: "/photos/sylikatna-pustotila.jpg"}
+              - column: {name: description, value: "Знижена вага, краща теплоізоляція."}
+              - column: {name: brick_type, value: "Силікатна"}
+        - insert:
+            tableName: bricks
+            columns:
+              - column: {name: id, valueNumeric: 11}
+              - column: {name: name, value: "Клінкерна цегла Червона"}
+              - column: {name: manufacturer, value: "Клінкер Плюс"}
+              - column: {name: price, valueNumeric: 29.00}
+              - column: {name: weight, valueNumeric: 2900}
+              - column: {name: photo_url, value: "/photos/klinker-chervona.jpg"}
+              - column: {name: description, value: "Класичний червоний клінкер для фасадів."}
+              - column: {name: brick_type, value: "Клінкерна"}
+        - insert:
+            tableName: bricks
+            columns:
+              - column: {name: id, valueNumeric: 12}
+              - column: {name: name, value: "Клінкерна цегла тротуарна"}
+              - column: {name: manufacturer, value: "Клінкер Плюс"}
+              - column: {name: price, valueNumeric: 35.50}
+              - column: {name: weight, valueNumeric: 3100}
+              - column: {name: photo_url, value: "/photos/klinker-trotuarna.jpg"}
+              - column: {name: description, value: "Для доріжок і мощення."}
+              - column: {name: brick_type, value: "Клінкерна"}
+        - insert:
+            tableName: bricks
+            columns:
+              - column: {name: id, valueNumeric: 13}
+              - column: {name: name, value: "Клінкерна цегла Антрацит"}
+              - column: {name: manufacturer, value: "Клінкер Плюс"}
+              - column: {name: price, valueNumeric: 34.00}
+              - column: {name: weight, valueNumeric: 2900}
+              - column: {name: photo_url, value: "/photos/klinker-antratsyt.jpg"}
+              - column: {name: description, value: "Глибокий темний відтінок."}
+              - column: {name: brick_type, value: "Клінкерна"}
+        - insert:
+            tableName: bricks
+            columns:
+              - column: {name: id, valueNumeric: 14}
+              - column: {name: name, value: "Цегла шамотна ША-5"}
+              - column: {name: manufacturer, value: "Вогнетрив"}
+              - column: {name: price, valueNumeric: 25.00}
+              - column: {name: weight, valueNumeric: 3200}
+              - column: {name: photo_url, value: "/photos/shamotna-sha5.jpg"}
+              - column: {name: description, value: "Укорочений формат для обмурівки."}
+              - column: {name: brick_type, value: "Шамотна"}
+        - insert:
+            tableName: bricks
+            columns:
+              - column: {name: id, valueNumeric: 15}
+              - column: {name: name, value: "Цегла шамотна клиновидна"}
+              - column: {name: manufacturer, value: "Вогнетрив"}
+              - column: {name: price, valueNumeric: 31.00}
+              - column: {name: weight, valueNumeric: 3300}
+              - column: {name: photo_url, value: "/photos/shamotna-klyn.jpg"}
+              - column: {name: description, value: "Для склепінь і арок у печах."}
+              - column: {name: brick_type, value: "Шамотна"}
+        - insert:
+            tableName: bricks
+            columns:
+              - column: {name: id, valueNumeric: 16}
+              - column: {name: name, value: "Цегла гіперпресована Рваний камінь"}
+              - column: {name: manufacturer, value: "Стоун Брік"}
+              - column: {name: price, valueNumeric: 22.00}
+              - column: {name: weight, valueNumeric: 3600}
+              - column: {name: photo_url, value: "/photos/hiper-rvanyi.jpg"}
+              - column: {name: description, value: "Фактура природного каменю."}
+              - column: {name: brick_type, value: "Гіперпресована"}
+        - insert:
+            tableName: bricks
+            columns:
+              - column: {name: id, valueNumeric: 17}
+              - column: {name: name, value: "Цегла гіперпресована гладка"}
+              - column: {name: manufacturer, value: "Стоун Брік"}
+              - column: {name: price, valueNumeric: 19.50}
+              - column: {name: weight, valueNumeric: 3500}
+              - column: {name: photo_url, value: "/photos/hiper-gladka.jpg"}
+              - column: {name: description, value: "Рівні грані, точна геометрія."}
+              - column: {name: brick_type, value: "Гіперпресована"}
+        - insert:
+            tableName: bricks
+            columns:
+              - column: {name: id, valueNumeric: 18}
+              - column: {name: name, value: "Цегла керамічна М175"}
+              - column: {name: manufacturer, value: "Керамейя"}
+              - column: {name: price, valueNumeric: 11.20}
+              - column: {name: weight, valueNumeric: 3600}
+              - column: {name: photo_url, value: "/photos/keramichna-m175.jpg"}
+              - column: {name: description, value: "Підвищена марка міцності."}
+              - column: {name: brick_type, value: "Керамічна"}
+        - insert:
+            tableName: bricks
+            columns:
+              - column: {name: id, valueNumeric: 19}
+              - column: {name: name, value: "Цегла ручного формування"}
+              - column: {name: manufacturer, value: "Старий Град"}
+              - column: {name: price, valueNumeric: 45.00}
+              - column: {name: weight, valueNumeric: 3000}
+              - column: {name: photo_url, value: "/photos/ruchna.jpg"}
+              - column: {name: description, value: "Неоднорідна фактура в стилі ретро."}
+              - column: {name: brick_type, value: "Керамічна"}
+        - insert:
+            tableName: bricks
+            columns:
+              - column: {name: id, valueNumeric: 20}
+              - column: {name: name, value: "Цегла облицювальна Біла"}
+              - column: {name: manufacturer, value: "Євротон"}
+              - column: {name: price, valueNumeric: 18.90}
+              - column: {name: weight, valueNumeric: 2500}
+              - column: {name: photo_url, value: "/photos/oblytsyuvalna-bila.jpg"}
+              - column: {name: description, value: "Білий фасадний відтінок."}
+              - column: {name: brick_type, value: "Керамічна"}
+        - sql:
+            sql: "ALTER TABLE bricks ALTER COLUMN id RESTART WITH 21"
+
+  - changeSet:
+      id: 002-seed-suppliers
+      author: Dr1xam
+      changes:
+        - insert:
+            tableName: suppliers
+            columns:
+              - column: {name: id, valueNumeric: 1}
+              - column: {name: company_name, value: "Керамейя"}
+              - column: {name: city, value: "Житомир"}
+              - column: {name: phone, value: "+380412000101"}
+              - column: {name: email, value: "sales@kerameya.ua"}
+              - column: {name: rating, valueNumeric: 4.7}
+              - column: {name: delivery_days, valueNumeric: 2}
+              - column: {name: logo_url, value: "/logos/kerameya.png"}
+              - column: {name: specialization, value: "Керамічна"}
+        - insert:
+            tableName: suppliers
+            columns:
+              - column: {name: id, valueNumeric: 2}
+              - column: {name: company_name, value: "Євротон"}
+              - column: {name: city, value: "Київ"}
+              - column: {name: phone, value: "+380442000202"}
+              - column: {name: email, value: "order@euroton.ua"}
+              - column: {name: rating, valueNumeric: 4.5}
+              - column: {name: delivery_days, valueNumeric: 1}
+              - column: {name: logo_url, value: "/logos/euroton.png"}
+              - column: {name: specialization, value: "Керамічна"}
+        - insert:
+            tableName: suppliers
+            columns:
+              - column: {name: id, valueNumeric: 3}
+              - column: {name: company_name, value: "Сілікат-Буд"}
+              - column: {name: city, value: "Львів"}
+              - column: {name: phone, value: "+380322000303"}
+              - column: {name: email, value: "info@silikat-bud.ua"}
+              - column: {name: rating, valueNumeric: 4.1}
+              - column: {name: delivery_days, valueNumeric: 3}
+              - column: {name: logo_url, value: "/logos/silikat-bud.png"}
+              - column: {name: specialization, value: "Силікатна"}
+        - insert:
+            tableName: suppliers
+            columns:
+              - column: {name: id, valueNumeric: 4}
+              - column: {name: company_name, value: "Клінкер Плюс"}
+              - column: {name: city, value: "Харків"}
+              - column: {name: phone, value: "+380572000404"}
+              - column: {name: email, value: "hello@klinker.plus"}
+              - column: {name: rating, valueNumeric: 4.9}
+              - column: {name: delivery_days, valueNumeric: 4}
+              - column: {name: logo_url, value: "/logos/klinker-plus.png"}
+              - column: {name: specialization, value: "Клінкерна"}
+        - insert:
+            tableName: suppliers
+            columns:
+              - column: {name: id, valueNumeric: 5}
+              - column: {name: company_name, value: "Вогнетрив"}
+              - column: {name: city, value: "Житомир"}
+              - column: {name: phone, value: "+380412000505"}
+              - column: {name: email, value: "sale@vognetryv.ua"}
+              - column: {name: rating, valueNumeric: 3.8}
+              - column: {name: delivery_days, valueNumeric: 5}
+              - column: {name: logo_url, value: "/logos/vognetryv.png"}
+              - column: {name: specialization, value: "Шамотна"}
+        - sql:
+            sql: "ALTER TABLE suppliers ALTER COLUMN id RESTART WITH 6"

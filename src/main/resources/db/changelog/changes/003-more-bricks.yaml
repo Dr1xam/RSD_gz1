@@ -1,0 +1,40 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-more-bricks
+      author: Dr1xam
+      changes:
+        - insert:
+            tableName: bricks
+            columns:
+              - column: {name: id, valueNumeric: 21}
+              - column: {name: name, value: "Цегла облицювальна Вишня"}
+              - column: {name: manufacturer, value: "Євротон"}
+              - column: {name: price, valueNumeric: 17.60}
+              - column: {name: weight, valueNumeric: 2500}
+              - column: {name: photo_url, value: "/photos/oblytsyuvalna-vyshnia.jpg"}
+              - column: {name: description, value: "Насичений вишневий фасадний відтінок."}
+              - column: {name: brick_type, value: "Керамічна"}
+        - insert:
+            tableName: bricks
+            columns:
+              - column: {name: id, valueNumeric: 22}
+              - column: {name: name, value: "Клінкерна цегла Пісок"}
+              - column: {name: manufacturer, value: "Клінкер Плюс"}
+              - column: {name: price, valueNumeric: 30.50}
+              - column: {name: weight, valueNumeric: 2900}
+              - column: {name: photo_url, value: "/photos/klinker-pisok.jpg"}
+              - column: {name: description, value: "Світлий пісочний клінкер для фасадів."}
+              - column: {name: brick_type, value: "Клінкерна"}
+        - insert:
+            tableName: bricks
+            columns:
+              - column: {name: id, valueNumeric: 23}
+              - column: {name: name, value: "Цегла шамотна ША-6"}
+              - column: {name: manufacturer, value: "Вогнетрив"}
+              - column: {name: price, valueNumeric: 26.00}
+              - column: {name: weight, valueNumeric: 3300}
+              - column: {name: photo_url, value: "/photos/shamotna-sha6.jpg"}
+              - column: {name: description, value: "Стандартний формат для футерування печей."}
+              - column: {name: brick_type, value: "Шамотна"}
+        - sql:
+            sql: "ALTER TABLE bricks ALTER COLUMN id RESTART WITH 24"
