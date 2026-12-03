@@ -26,3 +26,29 @@ curl -i -X PUT http://localhost:8080/api/bricks/1 \
 # видалити (204 / 404)
 curl -i -X DELETE http://localhost:8080/api/bricks/2
 ```
+
+## Постачальники
+
+```bash
+# перелік постачальників
+curl http://localhost:8080/api/suppliers
+
+# один постачальник з деталями
+curl http://localhost:8080/api/suppliers/1
+
+# неіснуючий постачальник → 404
+curl -i http://localhost:8080/api/suppliers/999
+
+# створити (201)
+curl -i -X POST http://localhost:8080/api/suppliers \
+  -H "Content-Type: application/json" \
+  -d '{"companyName":"Будмайстер","city":"Одеса","phone":"+380482000606","email":"sales@budmaister.ua","rating":4.3,"deliveryDays":2,"logoUrl":"/logos/budmaister.png"}'
+
+# оновити (200 / 404)
+curl -i -X PUT http://localhost:8080/api/suppliers/1 \
+  -H "Content-Type: application/json" \
+  -d '{"companyName":"Керамейя Груп","city":"Житомир","phone":"+380412000101","email":"sales@kerameya.ua","rating":4.8,"deliveryDays":2,"logoUrl":"/logos/kerameya.png"}'
+
+# видалити (204 / 404)
+curl -i -X DELETE http://localhost:8080/api/suppliers/2
+```
