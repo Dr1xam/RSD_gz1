@@ -4,9 +4,12 @@ import com.ua.Brickmart.exception.SupplierNotFoundException;
 import com.ua.Brickmart.service.SupplierService;
 import com.ua.Brickmart.web.dto.SupplierCardDto;
 import com.ua.Brickmart.web.dto.SupplierDetailDto;
+import com.ua.Brickmart.web.dto.PageDto;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -14,6 +17,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.math.BigDecimal;
 import java.util.List;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doThrow;
@@ -186,5 +190,27 @@ class SupplierControllerTest {
                 .andExpect(jsonPath("$.details[0]").value("deliveryDays: строк доставки має бути додатним"));
 
         verify(supplierService, never()).update(any(), any());
+    }
+
+    @Test
+    void page_passesFilterAndPageable() throws Exception {
+        when(supplierService.findPage(eq("Керамічна"), any())).thenReturn(new PageDto<>(List.of(
+                new SupplierCardDto(1L, "Керамейя", "Житомир", new BigDecimal("4.7"),
+                        "Керамічна", "/logos/kerameya.png")), 1, 5, 8, 2));
+
+        mockMvc.perform(get("/api/suppliers/page")
+                        .param("specialization", "Керамічна")
+                        .param("page", "1").param("size", "5").param("sort", "rating,desc"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content[0].companyName").value("Керамейя"))
+                .andExpect(jsonPath("$.page").value(1))
+                .andExpect(jsonPath("$.totalElements").value(8))
+                .andExpect(jsonPath("$.totalPages").value(2));
+
+        ArgumentCaptor<Pageable> captor = ArgumentCaptor.forClass(Pageable.class);
+        verify(supplierService).findPage(eq("Керамічна"), captor.capture());
+        assertThat(captor.getValue().getPageNumber()).isEqualTo(1);
+        assertThat(captor.getValue().getPageSize()).isEqualTo(5);
+        assertThat(captor.getValue().getSort().getOrderFor("rating").isDescending()).isTrue();
     }
 }
