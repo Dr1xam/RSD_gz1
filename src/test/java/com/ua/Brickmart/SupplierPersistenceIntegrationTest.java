@@ -3,22 +3,21 @@ package com.ua.Brickmart;
 import com.ua.Brickmart.exception.SupplierNotFoundException;
 import com.ua.Brickmart.repository.SupplierRepository;
 import com.ua.Brickmart.service.SupplierService;
+import com.ua.Brickmart.web.dto.PageDto;
 import com.ua.Brickmart.web.dto.SupplierCardDto;
 import com.ua.Brickmart.web.dto.SupplierDetailDto;
 import com.ua.Brickmart.web.dto.SupplierRequest;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.context.annotation.Import;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 
 import java.math.BigDecimal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-@SpringBootTest
-@Import(TestcontainersConfiguration.class)
-class SupplierPersistenceIntegrationTest {
+class SupplierPersistenceIntegrationTest extends AbstractPostgresIntegrationTest {
 
     @Autowired private SupplierService service;
     @Autowired private SupplierRepository repository;
@@ -29,15 +28,14 @@ class SupplierPersistenceIntegrationTest {
     }
 
     @Test
-    void migrationsFillDatabase() {
-        assertThat(repository.findAll()).hasSizeGreaterThanOrEqualTo(5);
+    void startsWithEmptyTable() {
+        assertThat(repository.findAll()).isEmpty();
     }
 
     @Test
     void createdSupplierIsStoredInPostgres() {
         SupplierDetailDto created = service.create(request("Будмайстер", "Керамічна"));
 
-        assertThat(created.id()).isNotNull();
         assertThat(repository.findById(created.id()))
                 .get()
                 .satisfies(s -> {
@@ -49,10 +47,26 @@ class SupplierPersistenceIntegrationTest {
     @Test
     void filterBySpecializationIgnoresCase() {
         service.create(request("Пічник", "Шамотна"));
+        service.create(request("Вогнетрив", "Шамотна"));
+        service.create(request("Керамейя", "Керамічна"));
 
         assertThat(service.findAll("шамотна"))
                 .extracting(SupplierCardDto::companyName)
-                .contains("Пічник", "Вогнетрив");
+                .containsExactlyInAnyOrder("Пічник", "Вогнетрив");
+    }
+
+    @Test
+    void pageFiltersAndSortsWithQuery() {
+        service.create(request("Бета", "Клінкерна"));
+        service.create(request("Альфа", "Клінкерна"));
+        service.create(request("Гамма", "Силікатна"));
+
+        PageDto<SupplierCardDto> page = service.findPage("клінкерна",
+                PageRequest.of(0, 10, Sort.by("companyName")));
+
+        assertThat(page.content()).extracting(SupplierCardDto::companyName).containsExactly("Альфа", "Бета");
+        assertThat(page.totalElements()).isEqualTo(2);
+        assertThat(service.findPage(null, PageRequest.of(0, 10)).totalElements()).isEqualTo(3);
     }
 
     @Test

@@ -2,11 +2,10 @@ package com.ua.Brickmart;
 
 import com.ua.Brickmart.service.BrickService;
 import com.ua.Brickmart.web.dto.BrickCardDto;
+import com.ua.Brickmart.web.dto.BrickRequest;
 import com.ua.Brickmart.web.dto.PageDto;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.context.annotation.Import;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 
@@ -14,34 +13,49 @@ import java.math.BigDecimal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-@SpringBootTest
-@Import(TestcontainersConfiguration.class)
-class BrickPaginationIntegrationTest {
+class BrickPaginationIntegrationTest extends AbstractPostgresIntegrationTest {
 
     @Autowired private BrickService service;
 
-    @Test
-    void migrationsSeedAllBricks() {
-        PageDto<BrickCardDto> page = service.findPage(null, PageRequest.of(0, 5));
+    private void createBricks(int count, String brickType) {
+        for (int i = 1; i <= count; i++) {
+            service.create(new BrickRequest("Цегла " + brickType + " " + i, "Виробник",
+                    new BigDecimal(10 + i), 3000, brickType, null, null));
+        }
+    }
 
-        assertThat(page.totalElements()).isGreaterThanOrEqualTo(23);
-        assertThat(page.content()).hasSize(5);
+    @Test
+    void twentyFiveBricksGiveThreePagesOfTen() {
+        createBricks(25, "Керамічна");
+
+        PageDto<BrickCardDto> first = service.findPage(null, PageRequest.of(0, 10));
+        PageDto<BrickCardDto> last = service.findPage(null, PageRequest.of(2, 10));
+
+        assertThat(first.content()).hasSize(10);
+        assertThat(first.totalElements()).isEqualTo(25);
+        assertThat(first.totalPages()).isEqualTo(3);
+        assertThat(last.content()).hasSize(5);
     }
 
     @Test
     void sortsByPriceDescending() {
+        createBricks(5, "Керамічна");
+
         PageDto<BrickCardDto> page = service.findPage(null, PageRequest.of(0, 3, Sort.by("price").descending()));
 
         assertThat(page.content()).extracting(BrickCardDto::price)
-                .isSortedAccordingTo((a, b) -> b.compareTo(a));
-        assertThat(page.content().get(0).price()).isEqualByComparingTo(new BigDecimal("45.00"));
+                .containsExactly(new BigDecimal("15.00"), new BigDecimal("14.00"), new BigDecimal("13.00"));
     }
 
     @Test
-    void lastPageContainsRemainder() {
-        PageDto<BrickCardDto> first = service.findPage(null, PageRequest.of(0, 10, Sort.by("id")));
-        PageDto<BrickCardDto> last = service.findPage(null, PageRequest.of(first.totalPages() - 1, 10, Sort.by("id")));
+    void filtersByTypeWithPaging() {
+        createBricks(4, "Шамотна");
+        createBricks(6, "Клінкерна");
 
-        assertThat(last.content()).hasSize((int) (first.totalElements() - 10L * (first.totalPages() - 1)));
+        PageDto<BrickCardDto> page = service.findPage("шамотна", PageRequest.of(0, 3));
+
+        assertThat(page.totalElements()).isEqualTo(4);
+        assertThat(page.totalPages()).isEqualTo(2);
+        assertThat(page.content()).allMatch(c -> c.name().startsWith("Цегла Шамотна"));
     }
 }
