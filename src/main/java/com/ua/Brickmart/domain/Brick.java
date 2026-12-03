@@ -1,15 +1,27 @@
 package com.ua.Brickmart.domain;
 
+import jakarta.persistence.*;
+
 import java.math.BigDecimal;
 
+@Entity
+@Table(name = "bricks")
 public class Brick {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(nullable = false)
     private String name;
+    @Column(nullable = false)
     private String manufacturer;
+    @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal price;
     private Integer weight;
     private String photoUrl;       // фото (для картки)
+    @Column(length = 2000)
     private String description;    // опис (для сторінки цеглини)
+    @Column(name = "brick_type")
     private String brickType;
 
     public Brick() {

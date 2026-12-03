@@ -1,6 +1,7 @@
 package com.ua.Brickmart.repository;
 
 import com.ua.Brickmart.domain.Supplier;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
 import java.util.*;
@@ -8,6 +9,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
 @Repository
+@Profile("inmemory")
 public class InMemorySupplierRepository implements SupplierRepository {
 
     private final Map<Long, Supplier> storage = new ConcurrentHashMap<>();

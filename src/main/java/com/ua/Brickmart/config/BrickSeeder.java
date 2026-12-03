@@ -19,6 +19,9 @@ public class BrickSeeder implements ApplicationRunner {
 
     @Override
     public void run(ApplicationArguments args) {
+        if (!repository.findAll().isEmpty()) {
+            return; // дані вже є в БД — не дублюємо при перезапуску
+        }
         repository.save(new Brick(null, "Цегла рядова повнотіла М150", "Керамейя",
                 new BigDecimal("9.50"), 3500, "/photos/ryadova-m150.jpg",
                 "Класична червона цегла для несучих стін і фундаментів.", "Керамічна"));
