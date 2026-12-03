@@ -4,6 +4,7 @@ import com.ua.Brickmart.exception.BrickNotFoundException;
 import com.ua.Brickmart.service.BrickService;
 import com.ua.Brickmart.web.dto.BrickCardDto;
 import com.ua.Brickmart.web.dto.BrickDetailDto;
+import com.ua.Brickmart.web.dto.BrickTypeCountDto;
 import com.ua.Brickmart.web.dto.PageDto;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -186,5 +187,23 @@ class BrickControllerTest {
         assertThat(captor.getValue().getPageSize()).isEqualTo(2);
         assertThat(captor.getValue().getSort().getOrderFor("price").getDirection())
                 .isEqualTo(Sort.Direction.DESC);
+    }
+
+    @Test
+    void count_returnsFunctionResult() throws Exception {
+        when(brickService.countByType("Шамотна")).thenReturn(new BrickTypeCountDto("Шамотна", 5));
+
+        mockMvc.perform(get("/api/bricks/count").param("brickType", "Шамотна"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.brickType").value("Шамотна"))
+                .andExpect(jsonPath("$.count").value(5));
+    }
+
+    @Test
+    void count_returns400WithoutBrickType() throws Exception {
+        mockMvc.perform(get("/api/bricks/count"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400))
+                .andExpect(jsonPath("$.message").value("Відсутній обов'язковий параметр 'brickType'"));
     }
 }

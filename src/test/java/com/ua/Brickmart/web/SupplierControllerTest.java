@@ -213,4 +213,16 @@ class SupplierControllerTest {
         assertThat(captor.getValue().getPageSize()).isEqualTo(5);
         assertThat(captor.getValue().getSort().getOrderFor("rating").isDescending()).isTrue();
     }
+
+    @Test
+    void fastDelivery_returnsPageFromView() throws Exception {
+        when(supplierService.findFastDelivery(any())).thenReturn(new PageDto<>(List.of(
+                new SupplierCardDto(2L, "Євротон", "Київ", new BigDecimal("4.5"),
+                        "Керамічна", "/logos/euroton.png")), 0, 1, 7, 7));
+
+        mockMvc.perform(get("/api/suppliers/fast-delivery").param("size", "1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content[0].companyName").value("Євротон"))
+                .andExpect(jsonPath("$.totalElements").value(7));
+    }
 }
