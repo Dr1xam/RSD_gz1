@@ -1,0 +1,39 @@
+package com.ua.Brickmart.repository;
+
+import com.ua.Brickmart.domain.Supplier;
+import org.springframework.stereotype.Repository;
+
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicLong;
+
+@Repository
+public class InMemorySupplierRepository implements SupplierRepository {
+
+    private final Map<Long, Supplier> storage = new ConcurrentHashMap<>();
+    private final AtomicLong sequence = new AtomicLong(0);
+
+    @Override
+    public List<Supplier> findAll() {
+        return new ArrayList<>(storage.values());
+    }
+
+    @Override
+    public Optional<Supplier> findById(Long id) {
+        return Optional.ofNullable(storage.get(id));
+    }
+
+    @Override
+    public Supplier save(Supplier supplier) {
+        if (supplier.getId() == null) {
+            supplier.setId(sequence.incrementAndGet());
+        }
+        storage.put(supplier.getId(), supplier);
+        return supplier;
+    }
+
+    @Override
+    public boolean deleteById(Long id) {
+        return storage.remove(id) != null;
+    }
+}
