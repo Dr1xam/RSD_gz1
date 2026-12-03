@@ -8,5 +8,6 @@ public interface SupplierRepository {
     List<Supplier> findAll();
     Optional<Supplier> findById(Long id);
     Supplier save(Supplier supplier);
+    List<Supplier> findBySpecialization(String specialization);
     boolean deleteById(Long id);
 }

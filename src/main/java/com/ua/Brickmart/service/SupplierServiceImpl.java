@@ -30,8 +30,11 @@ public class SupplierServiceImpl implements SupplierService {
     }
 
     @Override
-    public List<SupplierCardDto> findAll() {
-        return repository.findAll().stream().map(mapper::toCard).toList();
+    public List<SupplierCardDto> findAll(String specialization) {
+        List<Supplier> suppliers = (specialization == null || specialization.isBlank())
+                ? repository.findAll()
+                : repository.findBySpecialization(specialization);
+        return suppliers.stream().map(mapper::toCard).toList();
     }
 
     @Override

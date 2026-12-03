@@ -33,6 +33,13 @@ public class InMemorySupplierRepository implements SupplierRepository {
     }
 
     @Override
+    public List<Supplier> findBySpecialization(String specialization) {
+        return storage.values().stream()
+                .filter(s -> specialization.equalsIgnoreCase(s.getSpecialization()))
+                .toList();
+    }
+
+    @Override
     public boolean deleteById(Long id) {
         return storage.remove(id) != null;
     }

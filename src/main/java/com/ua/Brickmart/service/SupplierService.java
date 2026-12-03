@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface SupplierService {
     SupplierDetailDto findById(Long id);
-    List<SupplierCardDto> findAll();
+    List<SupplierCardDto> findAll(String specialization);
     SupplierDetailDto create(SupplierRequest request);
     SupplierDetailDto update(Long id, SupplierRequest request);
     void delete(Long id);

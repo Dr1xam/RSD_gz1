@@ -11,12 +11,14 @@ public class Supplier {
     private BigDecimal rating;     // рейтинг 0.0–5.0
     private Integer deliveryDays;  // строк доставки в днях
     private String logoUrl;        // логотип (для картки)
+    private String specialization; // тип цегли, яку постачає (для фільтра)
 
     public Supplier() {
     }
 
     public Supplier(Long id, String companyName, String city, String phone,
-                    String email, BigDecimal rating, Integer deliveryDays, String logoUrl) {
+                    String email, BigDecimal rating, Integer deliveryDays, String logoUrl,
+                    String specialization) {
         this.id = id;
         this.companyName = companyName;
         this.city = city;
@@ -25,6 +27,7 @@ public class Supplier {
         this.rating = rating;
         this.deliveryDays = deliveryDays;
         this.logoUrl = logoUrl;
+        this.specialization = specialization;
     }
 
     public Long getId() {
@@ -89,5 +92,13 @@ public class Supplier {
 
     public void setLogoUrl(String logoUrl) {
         this.logoUrl = logoUrl;
+    }
+
+    public String getSpecialization() {
+        return specialization;
+    }
+
+    public void setSpecialization(String specialization) {
+        this.specialization = specialization;
     }
 }

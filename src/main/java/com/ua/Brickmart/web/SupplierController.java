@@ -21,8 +21,8 @@ public class SupplierController {
     }
 
     @GetMapping
-    public List<SupplierCardDto> list() {
-        return supplierService.findAll();
+    public List<SupplierCardDto> list(@RequestParam(required = false) String specialization) {
+        return supplierService.findAll(specialization);
     }
 
     @GetMapping("/{id}")

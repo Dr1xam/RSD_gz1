@@ -33,6 +33,9 @@ curl -i -X DELETE http://localhost:8080/api/bricks/2
 # перелік постачальників
 curl http://localhost:8080/api/suppliers
 
+# фільтр за спеціалізацією
+curl "http://localhost:8080/api/suppliers?specialization=Керамічна"
+
 # один постачальник з деталями
 curl http://localhost:8080/api/suppliers/1
 
@@ -42,12 +45,12 @@ curl -i http://localhost:8080/api/suppliers/999
 # створити (201)
 curl -i -X POST http://localhost:8080/api/suppliers \
   -H "Content-Type: application/json" \
-  -d '{"companyName":"Будмайстер","city":"Одеса","phone":"+380482000606","email":"sales@budmaister.ua","rating":4.3,"deliveryDays":2,"logoUrl":"/logos/budmaister.png"}'
+  -d '{"companyName":"Будмайстер","city":"Одеса","phone":"+380482000606","email":"sales@budmaister.ua","rating":4.3,"deliveryDays":2,"logoUrl":"/logos/budmaister.png","specialization":"Керамічна"}'
 
 # оновити (200 / 404)
 curl -i -X PUT http://localhost:8080/api/suppliers/1 \
   -H "Content-Type: application/json" \
-  -d '{"companyName":"Керамейя Груп","city":"Житомир","phone":"+380412000101","email":"sales@kerameya.ua","rating":4.8,"deliveryDays":2,"logoUrl":"/logos/kerameya.png"}'
+  -d '{"companyName":"Керамейя Груп","city":"Житомир","phone":"+380412000101","email":"sales@kerameya.ua","rating":4.8,"deliveryDays":2,"logoUrl":"/logos/kerameya.png","specialization":"Керамічна"}'
 
 # видалити (204 / 404)
 curl -i -X DELETE http://localhost:8080/api/suppliers/2

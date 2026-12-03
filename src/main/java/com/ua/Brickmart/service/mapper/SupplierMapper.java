@@ -11,12 +11,12 @@ public class SupplierMapper {
 
     public SupplierCardDto toCard(Supplier s) {
         return new SupplierCardDto(s.getId(), s.getCompanyName(), s.getCity(),
-                s.getRating(), s.getLogoUrl());
+                s.getRating(), s.getSpecialization(), s.getLogoUrl());
     }
 
     public SupplierDetailDto toDetail(Supplier s) {
         return new SupplierDetailDto(s.getId(), s.getCompanyName(), s.getCity(), s.getPhone(),
-                s.getEmail(), s.getRating(), s.getDeliveryDays(), s.getLogoUrl());
+                s.getEmail(), s.getRating(), s.getDeliveryDays(), s.getLogoUrl(), s.getSpecialization());
     }
 
     public Supplier toDomain(SupplierRequest r) {
@@ -28,6 +28,7 @@ public class SupplierMapper {
         s.setRating(r.rating());
         s.setDeliveryDays(r.deliveryDays());
         s.setLogoUrl(r.logoUrl());
+        s.setSpecialization(r.specialization());
         return s;
     }
 }
