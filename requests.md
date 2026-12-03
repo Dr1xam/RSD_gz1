@@ -10,6 +10,19 @@ curl "http://localhost:8080/api/bricks?brickType=Керамічна"
 # сторінка цеглин: 2 найдорожчі
 curl "http://localhost:8080/api/bricks/page?size=2&sort=price,desc"
 
+# дві різні сторінки (по 5, від найдешевших)
+curl "http://localhost:8080/api/bricks/page?page=0&size=5&sort=price,asc"
+# → Цегла силікатна пустотіла, Цегла рядова пустотіла М100, Цегла силікатна М200, ...  (totalPages: 5)
+curl "http://localhost:8080/api/bricks/page?page=1&size=5&sort=price,asc"
+# → Цегла керамічна М175, Цегла облицювальна пустотіла, Цегла облицювальна Солома, ...
+
+# сторінка з фільтром за типом
+curl "http://localhost:8080/api/bricks/page?brickType=Клінкерна&size=3&sort=price,desc"
+
+# збережена функція count_bricks_by_type
+curl "http://localhost:8080/api/bricks/count?brickType=Шамотна"
+# → {"brickType":"Шамотна","count":4}
+
 # одна цеглина з деталями
 curl http://localhost:8080/api/bricks/1
 
@@ -38,6 +51,19 @@ curl http://localhost:8080/api/suppliers
 
 # фільтр за спеціалізацією
 curl "http://localhost:8080/api/suppliers?specialization=Керамічна"
+
+# дві різні сторінки (по 5, за рейтингом)
+curl "http://localhost:8080/api/suppliers/page?page=0&size=5&sort=rating,desc"
+# → Клінкер Плюс, Старий Град, Карпатський Клінкер, Керамейя, ПічБуд  (totalElements: 20, totalPages: 4)
+curl "http://localhost:8080/api/suppliers/page?page=1&size=5&sort=rating,desc"
+# → Стоун Брік, Євротон, Дніпро-Кераміка, Черкаська Кераміка, Будмайстер
+
+# сторінка з фільтром (@Query)
+curl "http://localhost:8080/api/suppliers/page?specialization=Керамічна&size=3"
+
+# SQL-view suppliers_fast_delivery (доставка до 2 днів)
+curl "http://localhost:8080/api/suppliers/fast-delivery?page=0&size=4"
+# → Євротон, Стоун Брік, Керамейя, Будмайстер  (totalElements: 7)
 
 # один постачальник з деталями
 curl http://localhost:8080/api/suppliers/1
