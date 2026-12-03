@@ -7,6 +7,9 @@ import com.ua.Brickmart.service.mapper.SupplierMapper;
 import com.ua.Brickmart.web.dto.SupplierCardDto;
 import com.ua.Brickmart.web.dto.SupplierDetailDto;
 import com.ua.Brickmart.web.dto.SupplierRequest;
+import com.ua.Brickmart.web.dto.PageDto;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -37,6 +40,14 @@ public class SupplierServiceImpl implements SupplierService {
                 ? repository.findAll()
                 : repository.findBySpecialization(specialization);
         return suppliers.stream().map(mapper::toCard).toList();
+    }
+
+    @Override
+    public PageDto<SupplierCardDto> findPage(String specialization, Pageable pageable) {
+        String filter = (specialization == null || specialization.isBlank()) ? null : specialization;
+        Page<Supplier> page = repository.findPage(filter, pageable);
+        return new PageDto<>(page.getContent().stream().map(mapper::toCard).toList(),
+                page.getNumber(), page.getSize(), page.getTotalElements(), page.getTotalPages());
     }
 
     @Override

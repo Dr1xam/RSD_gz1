@@ -2,6 +2,8 @@ package com.ua.Brickmart.repository;
 
 import com.ua.Brickmart.domain.Supplier;
 import org.springframework.context.annotation.Profile;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
 
 import java.util.*;
@@ -39,6 +41,12 @@ public class InMemorySupplierRepository implements SupplierRepository {
         return storage.values().stream()
                 .filter(s -> specialization.equalsIgnoreCase(s.getSpecialization()))
                 .toList();
+    }
+
+    @Override
+    public Page<Supplier> findPage(String specialization, Pageable pageable) {
+        List<Supplier> filtered = specialization == null ? findAll() : findBySpecialization(specialization);
+        return InMemoryPaging.page(filtered, pageable, Comparator.comparing(Supplier::getId));
     }
 
     @Override
