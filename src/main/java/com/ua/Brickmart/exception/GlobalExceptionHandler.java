@@ -13,9 +13,9 @@ import java.util.List;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(BrickNotFoundException.class)
+    @ExceptionHandler({BrickNotFoundException.class, SupplierNotFoundException.class})
     @ResponseStatus(HttpStatus.NOT_FOUND)
-    public ErrorResponse handleNotFound(BrickNotFoundException ex) {
+    public ErrorResponse handleNotFound(RuntimeException ex) {
         return new ErrorResponse(404, "Not Found", ex.getMessage(), List.of());
     }
 
