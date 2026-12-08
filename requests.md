@@ -114,3 +114,47 @@ curl -i -X POST http://localhost:8080/api/suppliers \
   -H "Content-Type: application/json" \
   -d '{"companyName":"","city":"Одеса","email":"not-an-email","rating":7,"deliveryDays":2,"specialization":"Керамічна"}'
 ```
+
+## Відгуки (MongoDB)
+
+```bash
+# додати відгук (201)
+curl -i -X POST http://localhost:8080/api/bricks/5/reviews \
+  -H "Content-Type: application/json" \
+  -d '{"author":"Олег","rating":5,"text":"Тримає жар, для печі саме те","tags":["піч","жаростійка"]}'
+
+curl -i -X POST http://localhost:8080/api/bricks/5/reviews \
+  -H "Content-Type: application/json" \
+  -d '{"author":"Ірина","rating":4,"text":"Чи можна класти на звичайний розчин?"}'
+# → {"id":"6b18fd02ae61d2d17dc0dc5b","brickId":5,"author":"Ірина",...,"replies":[]}
+
+# перелік відгуків на цеглину — найновіші спершу
+curl http://localhost:8080/api/bricks/5/reviews
+# → [ {"author":"Ірина",...}, {"author":"Олег",...} ]
+
+# відповідь на відгук — зберігається всередині документа
+curl -i -X POST http://localhost:8080/api/reviews/6b18fd02ae61d2d17dc0dc5b/replies \
+  -H "Content-Type: application/json" \
+  -d '{"author":"Менеджер","text":"Ні, потрібен шамотний мертель"}'
+
+# відгуки, де відповідав певний автор (запит за вкладеним полем)
+curl -G http://localhost:8080/api/reviews --data-urlencode "replyAuthor=Менеджер"
+
+# відгук на неіснуючу цеглину → 404
+curl -i -X POST http://localhost:8080/api/bricks/999/reviews \
+  -H "Content-Type: application/json" \
+  -d '{"author":"Олег","rating":5,"text":"Текст"}'
+# → {"status":404,"error":"Not Found","message":"Цеглину з id=999 не знайдено","details":[]}
+
+# порожній текст → 400
+curl -i -X POST http://localhost:8080/api/bricks/5/reviews \
+  -H "Content-Type: application/json" \
+  -d '{"author":"Олег","rating":5,"text":""}'
+# → {"status":400,"error":"Bad Request","message":"Помилка валідації","details":["text: текст відгуку обов'язковий"]}
+
+# видалити відгук (204 / 404)
+curl -i -X DELETE http://localhost:8080/api/reviews/6b18fd02ae61d2d17dc0dc5b
+
+# документи в самій базі
+docker exec brickmart-mongo mongosh brickmart --eval 'db.brick_reviews.find().toArray()'
+```
