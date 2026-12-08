@@ -1,0 +1,58 @@
+databaseChangeLog:
+  - changeSet:
+      id: 006-bricks-search-vector
+      author: Dr1xam
+      changes:
+        - addColumn:
+            tableName: bricks
+            columns:
+              - column:
+                  name: search_vector
+                  type: tsvector
+        - sql:
+            sql: >
+              UPDATE bricks SET search_vector =
+                setweight(to_tsvector('simple', coalesce(name, '')), 'A') ||
+                setweight(to_tsvector('simple', coalesce(brick_type, '') || ' ' || coalesce(manufacturer, '')), 'B') ||
+                setweight(to_tsvector('simple', coalesce(description, '')), 'C')
+      rollback:
+        - dropColumn:
+            tableName: bricks
+            columnName: search_vector
+
+  - changeSet:
+      id: 006-bricks-search-vector-gin
+      author: Dr1xam
+      changes:
+        - sql:
+            sql: CREATE INDEX idx_bricks_search_vector ON bricks USING GIN (search_vector)
+      rollback:
+        - sql:
+            sql: DROP INDEX IF EXISTS idx_bricks_search_vector
+
+  - changeSet:
+      id: 006-bricks-search-vector-trigger
+      author: Dr1xam
+      changes:
+        - sql:
+            splitStatements: false
+            sql: >
+              CREATE OR REPLACE FUNCTION bricks_search_vector_update() RETURNS trigger AS $$
+              BEGIN
+                NEW.search_vector :=
+                  setweight(to_tsvector('simple', coalesce(NEW.name, '')), 'A') ||
+                  setweight(to_tsvector('simple', coalesce(NEW.brick_type, '') || ' ' || coalesce(NEW.manufacturer, '')), 'B') ||
+                  setweight(to_tsvector('simple', coalesce(NEW.description, '')), 'C');
+                RETURN NEW;
+              END
+              $$ LANGUAGE plpgsql;
+        - sql:
+            sql: >
+              CREATE TRIGGER trg_bricks_search_vector
+              BEFORE INSERT OR UPDATE ON bricks
+              FOR EACH ROW EXECUTE FUNCTION bricks_search_vector_update()
+      rollback:
+        - sql:
+            sql: DROP TRIGGER IF EXISTS trg_bricks_search_vector ON bricks
+        - sql:
+            sql: DROP FUNCTION IF EXISTS bricks_search_vector_update()
