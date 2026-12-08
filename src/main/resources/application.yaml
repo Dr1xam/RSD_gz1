@@ -5,6 +5,8 @@ spring:
     url: jdbc:postgresql://localhost:5433/brickmart
     username: brickmart
     password: brickmart
+  mongodb:
+    uri: mongodb://localhost:27017/brickmart
   jpa:
     hibernate:
       ddl-auto: validate      # схему веде Liquibase, Hibernate лише перевіряє
