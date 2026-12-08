@@ -19,6 +19,31 @@ curl "http://localhost:8080/api/bricks/page?page=1&size=5&sort=price,asc"
 # сторінка з фільтром за типом
 curl "http://localhost:8080/api/bricks/page?brickType=Клінкерна&size=3&sort=price,desc"
 
+# дві сторінки, від найдорожчих
+curl "http://localhost:8080/api/bricks/page?page=0&size=5&sort=price,desc"
+# → Цегла ручного формування, Клінкерна цегла тротуарна, Клінкерна цегла Антрацит, Клінкерна цегла Графіт, Цегла шамотна клиновидна  (totalElements: 23, totalPages: 5)
+curl "http://localhost:8080/api/bricks/page?page=1&size=5&sort=price,desc"
+# → Клінкерна цегла Пісок, Клінкерна цегла Червона, Цегла шамотна ША-8, Цегла шамотна ША-6, Цегла шамотна ША-5
+
+# фільтр за виробником (@Query, частина назви без урахування регістру)
+curl -G "http://localhost:8080/api/bricks/page" --data-urlencode "manufacturer=євро" -d size=5
+# → 5 облицювальних цеглин Євротону
+curl -G "http://localhost:8080/api/bricks/page" --data-urlencode "brickType=Керамічна" --data-urlencode "manufacturer=кера" -d sort=price,asc
+# → Цегла рядова пустотіла М100, Цегла рядова повнотіла М150, Цегла керамічна М175
+
+# повнотекстовий пошук (tsvector + ts_rank)
+curl -G "http://localhost:8080/api/bricks/search" --data-urlencode "q=шамотна"
+# → Цегла шамотна ША-8, Цегла шамотна ША-5, Цегла шамотна клиновидна, Цегла шамотна ША-6
+curl -G "http://localhost:8080/api/bricks/search" --data-urlencode "q=клінкерна цегла"
+# → 5 клінкерних цеглин (слово "цегла" саме по собі дає всі 23)
+curl -G "http://localhost:8080/api/bricks/search" --data-urlencode "q=графіт"
+# → Клінкерна цегла Графіт
+curl -G "http://localhost:8080/api/bricks/search" --data-urlencode "q=графі"
+# → []  (шукається слово, а не підрядок)
+
+# без параметра q → 400
+curl -i "http://localhost:8080/api/bricks/search"
+
 # збережена функція count_bricks_by_type
 curl "http://localhost:8080/api/bricks/count?brickType=Шамотна"
 # → {"brickType":"Шамотна","count":4}

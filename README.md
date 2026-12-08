@@ -36,7 +36,8 @@ $ docker exec brickmart-db psql -U brickmart -d brickmart -c "SELECT id, company
 - `002-seed-data` — 20 цеглин і 5 постачальників;
 - `003-more-bricks` — ще 3 цеглини;
 - `004-more-suppliers` — ще 15 постачальників;
-- `005-view-and-function` — view `suppliers_fast_delivery` і функція `count_bricks_by_type`.
+- `005-view-and-function` — view `suppliers_fast_delivery` і функція `count_bricks_by_type`;
+- `006-brick-full-text-search` — стовпець `search_vector`, GIN-індекс і тригер для пошуку цеглин.
 
 Застосовані changeSet'и записуються в таблицю `databasechangelog`, тому при перезапуску вони не виконуються вдруге.
 
@@ -72,6 +73,22 @@ Validation Failed:
 - `GET /api/bricks/page?brickType=...` — фільтр через похідний метод `findByBrickTypeIgnoreCase(type, pageable)`;
 - `GET /api/suppliers/page?specialization=...` — фільтр через `@Query` (параметр необов'язковий).
 
+Фільтр за виробником — `GET /api/bricks/page?manufacturer=євро` (можна разом із `brickType`).
+Це JPQL `@Query` з необов'язковими параметрами: `(:pattern IS NULL OR LOWER(b.manufacturer) LIKE CAST(:pattern AS string))`,
+сам патерн `%євро%` будує адаптер.
+
+## Повнотекстовий пошук
+
+`GET /api/bricks/search?q=клінкерна цегла`
+
+- у таблиці `bricks` є стовпець `search_vector` (`tsvector`) з назви, типу, виробника й опису;
+  назва має найбільшу вагу, опис — найменшу;
+- вектор перераховує тригер `BEFORE INSERT OR UPDATE`, по стовпцю є GIN-індекс;
+- запит нативний: `search_vector @@ plainto_tsquery('simple', :q)`, сортування за `ts_rank`;
+- конфігурація `simple` — без стемінгу, бо української конфігурації в PostgreSQL немає;
+- шукаються цілі слова (`графі` нічого не знайде), кілька слів звужують результат;
+- `search_vector` не замаплений у `Brick` — це суто колонка БД.
+
 ## View і функція
 
 - `GET /api/suppliers/fast-delivery` — сторінка з view `suppliers_fast_delivery` (доставка до 2 днів), нативний запит + `countQuery`.
@@ -82,6 +99,9 @@ Validation Failed:
 - Сервіси — модульні тести з mock-репозиторієм.
 - Контролери — `@WebMvcTest` + `MockMvc`: CRUD, `404`, `400`.
 - Проти реального Postgres (Testcontainers): CRUD, пагінація (25 записів, `size=10`), фільтри, view і функція.
+- Репозиторій цеглин — `@DataJpaTest` + `@AutoConfigureTestDatabase(replace = NONE)` проти Postgres у контейнері:
+  пошук за словом (не підрядком), кілька слів, порядок за релевантністю, тригер при оновленні, пагінація, обидва фільтри.
+  Тест сам прибирає стартовий сід і готує свої дані, транзакція відкочується після кожного тесту.
   Контейнер один на всі тести, перед кожним тестом таблиці очищаються, тож кожен тест створює свої дані.
 
 ## Формат помилки
