@@ -55,6 +55,39 @@ public class InMemoryBrickRepository implements BrickRepository {
     }
 
     @Override
+    public Page<Brick> filter(String brickType, String manufacturer, Pageable pageable) {
+        List<Brick> filtered = storage.values().stream()
+                .filter(b -> brickType == null || brickType.equalsIgnoreCase(b.getBrickType()))
+                .filter(b -> manufacturer == null
+                        || b.getManufacturer().toLowerCase().contains(manufacturer.toLowerCase()))
+                .toList();
+        return InMemoryPaging.page(filtered, pageable, Comparator.comparing(Brick::getId));
+    }
+
+    @Override
+    public List<Brick> search(String query) {
+        Set<String> queryWords = words(query);
+        if (queryWords.isEmpty()) {
+            return List.of();
+        }
+        return storage.values().stream()
+                .filter(b -> words(b.getName() + " " + b.getBrickType() + " " + b.getManufacturer()
+                        + " " + b.getDescription()).containsAll(queryWords))
+                .sorted(Comparator.comparing(Brick::getId))
+                .toList();
+    }
+
+    private static Set<String> words(String text) {
+        Set<String> result = new HashSet<>();
+        for (String w : text.toLowerCase().split("[^\\p{L}\\p{N}]+")) {
+            if (!w.isBlank()) {
+                result.add(w);
+            }
+        }
+        return result;
+    }
+
+    @Override
     public long countByBrickType(String brickType) {
         return findByBrickType(brickType).size();
     }

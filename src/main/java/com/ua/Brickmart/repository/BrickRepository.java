@@ -14,6 +14,8 @@ public interface BrickRepository {
     Brick save(Brick brick);
     List<Brick> findByBrickType(String brickType);
     Page<Brick> findByBrickType(String brickType, Pageable pageable);
+    Page<Brick> filter(String brickType, String manufacturer, Pageable pageable);
+    List<Brick> search(String query);
     long countByBrickType(String brickType);
     boolean deleteById(Long id);
 }

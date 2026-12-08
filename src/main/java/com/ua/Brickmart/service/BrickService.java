@@ -11,7 +11,12 @@ import java.util.List;
 public interface BrickService {
     BrickDetailDto findById(Long id);
     List<BrickCardDto> findAll(String brickType);
-    PageDto<BrickCardDto> findPage(String brickType, Pageable pageable);
+    PageDto<BrickCardDto> findPage(String brickType, String manufacturer, Pageable pageable);
+    List<BrickCardDto> search(String query);
+    default PageDto<BrickCardDto> findPage(String brickType, Pageable pageable) {
+        return findPage(brickType, null, pageable);
+    }
+
     BrickTypeCountDto countByType(String brickType);
     BrickDetailDto create(BrickRequest request);
     BrickDetailDto update(Long id, BrickRequest request);
