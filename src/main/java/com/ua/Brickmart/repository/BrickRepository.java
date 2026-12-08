@@ -11,6 +11,7 @@ public interface BrickRepository {
     List<Brick> findAll();
     Page<Brick> findAll(Pageable pageable);
     Optional<Brick> findById(Long id);
+    boolean existsById(Long id);
     Brick save(Brick brick);
     List<Brick> findByBrickType(String brickType);
     Page<Brick> findByBrickType(String brickType, Pageable pageable);

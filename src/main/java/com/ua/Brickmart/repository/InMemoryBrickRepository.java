@@ -34,6 +34,11 @@ public class InMemoryBrickRepository implements BrickRepository {
     }
 
     @Override
+    public boolean existsById(Long id) {
+        return storage.containsKey(id);
+    }
+
+    @Override
     public Brick save(Brick brick) {
         if (brick.getId() == null) {
             brick.setId(sequence.incrementAndGet());
