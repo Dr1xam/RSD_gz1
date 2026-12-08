@@ -170,7 +170,7 @@ class BrickControllerTest {
 
     @Test
     void page_passesPageableAndReturnsMetadata() throws Exception {
-        when(brickService.findPage(any(), any())).thenReturn(new PageDto<>(List.of(
+        when(brickService.findPage(any(), any(), any())).thenReturn(new PageDto<>(List.of(
                 new BrickCardDto(19L, "Цегла ручного формування", "Старий Град",
                         new BigDecimal("45.00"), "/photos/ruchna.jpg")), 0, 2, 23, 12));
 
@@ -183,7 +183,7 @@ class BrickControllerTest {
                 .andExpect(jsonPath("$.totalPages").value(12));
 
         ArgumentCaptor<Pageable> captor = ArgumentCaptor.forClass(Pageable.class);
-        verify(brickService).findPage(eq(null), captor.capture());
+        verify(brickService).findPage(eq(null), eq(null), captor.capture());
         assertThat(captor.getValue().getPageSize()).isEqualTo(2);
         assertThat(captor.getValue().getSort().getOrderFor("price").getDirection())
                 .isEqualTo(Sort.Direction.DESC);
@@ -205,5 +205,34 @@ class BrickControllerTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.status").value(400))
                 .andExpect(jsonPath("$.message").value("Відсутній обов'язковий параметр 'brickType'"));
+    }
+
+    @Test
+    void page_passesManufacturerFilter() throws Exception {
+        when(brickService.findPage(any(), any(), any())).thenReturn(new PageDto<>(List.of(), 0, 20, 0, 0));
+
+        mockMvc.perform(get("/api/bricks/page").param("brickType", "Керамічна").param("manufacturer", "євро"))
+                .andExpect(status().isOk());
+
+        verify(brickService).findPage(eq("Керамічна"), eq("євро"), any(Pageable.class));
+    }
+
+    @Test
+    void search_returnsFoundBricks() throws Exception {
+        when(brickService.search("клінкерна графіт")).thenReturn(List.of(
+                new BrickCardDto(4L, "Клінкерна цегла Графіт", "Клінкер Плюс",
+                        new BigDecimal("32.00"), "/photos/klinker-grafit.jpg")));
+
+        mockMvc.perform(get("/api/bricks/search").param("q", "клінкерна графіт"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].id").value(4))
+                .andExpect(jsonPath("$[0].name").value("Клінкерна цегла Графіт"));
+    }
+
+    @Test
+    void search_returns400WithoutQuery() throws Exception {
+        mockMvc.perform(get("/api/bricks/search"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("Відсутній обов'язковий параметр 'q'"));
     }
 }
