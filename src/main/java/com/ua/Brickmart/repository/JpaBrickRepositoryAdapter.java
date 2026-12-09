@@ -35,6 +35,11 @@ public class JpaBrickRepositoryAdapter implements BrickRepository {
     }
 
     @Override
+    public boolean existsById(Long id) {
+        return jpa.existsById(id);
+    }
+
+    @Override
     public Brick save(Brick brick) {
         return jpa.save(brick);
     }
