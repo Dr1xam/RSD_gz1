@@ -44,12 +44,27 @@ public class BrickServiceImpl implements BrickService {
     }
 
     @Override
-    public PageDto<BrickCardDto> findPage(String brickType, Pageable pageable) {
-        Page<Brick> page = (brickType == null || brickType.isBlank())
-                ? repository.findAll(pageable)
-                : repository.findByBrickType(brickType, pageable);
+    public PageDto<BrickCardDto> findPage(String brickType, String manufacturer, Pageable pageable) {
+        boolean byType = brickType != null && !brickType.isBlank();
+        boolean byManufacturer = manufacturer != null && !manufacturer.isBlank();
+        Page<Brick> page;
+        if (byManufacturer) {
+            page = repository.filter(byType ? brickType : null, manufacturer.trim(), pageable);
+        } else if (byType) {
+            page = repository.findByBrickType(brickType, pageable);
+        } else {
+            page = repository.findAll(pageable);
+        }
         return new PageDto<>(page.getContent().stream().map(mapper::toCard).toList(),
                 page.getNumber(), page.getSize(), page.getTotalElements(), page.getTotalPages());
+    }
+
+    @Override
+    public List<BrickCardDto> search(String query) {
+        if (query == null || query.isBlank()) {
+            return List.of();
+        }
+        return repository.search(query.trim()).stream().map(mapper::toCard).toList();
     }
 
     @Override

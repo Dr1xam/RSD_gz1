@@ -50,6 +50,17 @@ public class JpaBrickRepositoryAdapter implements BrickRepository {
     }
 
     @Override
+    public Page<Brick> filter(String brickType, String manufacturer, Pageable pageable) {
+        String pattern = manufacturer == null ? null : "%" + manufacturer.toLowerCase() + "%";
+        return jpa.filter(brickType, pattern, pageable);
+    }
+
+    @Override
+    public List<Brick> search(String query) {
+        return jpa.searchFullText(query);
+    }
+
+    @Override
     public long countByBrickType(String brickType) {
         return jpa.countByTypeFunction(brickType);
     }

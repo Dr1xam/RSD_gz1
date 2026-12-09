@@ -31,8 +31,14 @@ public class BrickController {
 
     @GetMapping("/page")
     public PageDto<BrickCardDto> page(@RequestParam(required = false) String brickType,
+                                      @RequestParam(required = false) String manufacturer,
                                       Pageable pageable) {
-        return brickService.findPage(brickType, pageable);
+        return brickService.findPage(brickType, manufacturer, pageable);
+    }
+
+    @GetMapping("/search")
+    public List<BrickCardDto> search(@RequestParam String q) {
+        return brickService.search(q);
     }
 
     @GetMapping("/count")

@@ -134,4 +134,27 @@ class BrickServiceImplTest {
         assertThat(service.findPage("Шамотна", pageable).totalElements()).isZero();
         verify(repository, never()).findAll(pageable);
     }
+
+    @Test
+    void findPage_withManufacturer_usesQueryFilter() {
+        PageRequest pageable = PageRequest.of(0, 10);
+        when(repository.filter(null, "Євро", pageable)).thenReturn(new PageImpl<>(List.of(sampleBrick()), pageable, 1));
+
+        assertThat(service.findPage(" ", " Євро ", pageable).totalElements()).isEqualTo(1);
+        verify(repository, never()).findAll(pageable);
+    }
+
+    @Test
+    void search_trimsQueryAndMapsCards() {
+        when(repository.search("силікатна")).thenReturn(List.of(sampleBrick()));
+
+        assertThat(service.search("  силікатна ")).extracting(BrickCardDto::name)
+                .containsExactly("Цегла силікатна М200");
+    }
+
+    @Test
+    void search_blankQuery_returnsEmptyWithoutQuery() {
+        assertThat(service.search("   ")).isEmpty();
+        verify(repository, never()).search(any());
+    }
 }
